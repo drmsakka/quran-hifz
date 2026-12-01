@@ -55,6 +55,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ln .in{white-space:nowrap}
 .mus.measure .ln{text-align:start;text-align-last:start}
 .mus.flow .ln{display:inline;text-align:justify}
+.mus.flow .flowp{text-align:justify}
+.mus.flow .bsl{text-align:center}
+/* وضع المصحف: ١٥ سطراً بخطوط صفحات مجمع الملك فهد */
+.reader.fit{overflow:hidden}
+.reader.fit .pagewrap{padding:6px 6px 6px}
+.reader.fit .page{padding:6px 6px 2px}
+.reader.fit .pfoot{font-size:12px;padding:2px 4px 0;margin-top:2px;line-height:1.4}
+.mus.qcf{line-height:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;font-feature-settings:normal}
+.ql{height:var(--lh);flex:none;display:flex;align-items:center;justify-content:space-between;direction:rtl;white-space:nowrap;width:var(--tw);max-width:100%;margin:0 auto}
+.ql.c{justify-content:center}
+.qg{display:block;line-height:var(--lh);border-radius:4px;transition:background .15s}
+.qg.sel{background:var(--sel)}.qg.play{background:var(--play)}
+.ql.qh{position:relative;justify-content:center}
+.qh .qo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"qcfb";font-size:var(--fo);color:var(--gold);line-height:1}
+.qh .qn{position:relative;font-family:"qcfb";line-height:1}
+.ql.qb{font-family:"qcfb"}
+.mus.fb .ql{font-family:"Hafs";line-height:var(--lh);width:100%}
+.mus.fb .qg{padding:0 .1em}
+.mus.fb .qg.n{color:var(--acc2)}
+.mus.fb .qh{border:1.5px solid var(--gold);border-radius:8px;background:var(--goldsoft);height:calc(var(--lh) * .82);margin:calc(var(--lh) * .09) auto}
+.mus.fb .qh .qn{font-family:"Hafs";line-height:1}
 .mus.flow{text-align:justify}
 .mus.flow .ln .in{white-space:normal}
 .mus.flow .ln::after{content:" "}
@@ -407,12 +428,17 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
     <div class="field">النسخ الاحتياطي</div>
     <div class="row"><button class="ghost" id="bkSave">حفظ نسخة احتياطية</button><label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">استعادة من ملف<input type="file" id="bkLoad" accept="application/json,.json" hidden></label></div>
     <p class="hint">تشمل المحفوظ والمراجعة والأخطاء والإعدادات (دون ملفات الصوت).</p>
+    <div class="field">خطوط صفحات المصحف</div>
+    <p class="hint" id="qfInfo">تُحفظ كل صفحة تفتحها تلقائياً. حمّلها كلها لتعمل الصفحات الـ٦٠٤ دون إنترنت.</p>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="qfAll">تحميل المصحف كاملاً (~٤٨ م.ب)</button></div>
+    <div class="prog" id="qfProg"><i></i></div>
     <div class="field">الصوت المحفوظ على الجهاز</div>
     <p class="hint" id="stInfo"></p>
     <div class="row" style="margin-top:8px"><button class="ghost" id="stClear">حذف الصوت المحفوظ</button></div>
     <div id="instWrap" hidden><button class="big" id="instBtn">تثبيت التطبيق على الشاشة الرئيسية</button></div>
     <div class="srcnote">
       النص: مصحف المدينة برواية حفص، بيانات مجمع الملك فهد لطباعة المصحف الشريف (UthmanicHafs الإصدار ٣) مع خطّه العثماني، وتمت مطابقة جميع الآيات (٦٢٣٦) حرفياً مع نص تنزيل العثماني.<br>
+      صفحات المصحف: خطوط صفحات مجمع الملك فهد (QCF الإصدار الأول) وسطورها من قاعدة بيانات quran.com لهذه الخطوط؛ ١٥ سطراً في الصفحة كالمصحف المطبوع.<br>
       الصوت: الشيخ محمد صديق المنشاوي (مرتّل) من everyayah.com.<br>
       التفسير الميسر ومعاني الكلمات (الميسر في غريب القرآن): من بيانات quran.com.<br>
       كل البيانات محفوظة على جهازك فقط.
@@ -488,6 +514,7 @@ const saveSettings = () => DB.set('kv', 'settings', S);
 
 /* ---------- تحميل بيانات المصحف ---------- */
 async function loadData() {
+  const mres = fetch('data/mushaf.json').then((r) => { if (!r.ok) throw new Error('mushaf'); return r.json(); });
   const res = await fetch('data/quran.json');
   const total = +res.headers.get('Content-Length') || 1436243;
   const reader = res.body && res.body.getReader ? res.body.getReader() : null;
@@ -511,6 +538,8 @@ async function loadData() {
   const ssMap = new Map(d.ss.map((p, i) => [p, i]));
   const im = d.im.split('|');
   Q = { toks, im, N, A, as: d.as, ls: d.ls, ps: d.ps, ss: d.ss, js: d.js, s: d.s, ayS, ayN, sFirst, ssMap };
+  // حدود الصفحات من بيانات سطور المصحف المعروض (QCF V1) لتطابق ما يراه المستخدم في كل ميزات التطبيق
+  Q.M = await mres; Q.ps = Q.M.ps;
   Q.pageOfK = new Uint16Array(A); Q.pA = [];
   { let pi = 0; for (let kk = 0; kk < A; kk++) { while (pi + 1 < 604 && Q.ps[pi + 1] <= Q.as[kk]) pi++; Q.pageOfK[kk] = pi + 1; } }
   { let kk = 0; for (let p = 1; p <= 604; p++) { const a = kk; while (kk < A && Q.pageOfK[kk] === p) kk++; Q.pA.push([a, kk - 1]); } }
@@ -529,61 +558,146 @@ const marker = (n) => '۝' + ar(n);
 const pageRange = (p) => { const a = Q.ps[p - 1], b = (p < 604 ? Q.ps[p] : Q.N) - 1; return [bs(Q.as, a), bs(Q.as, b)]; };
 
 /* ---------- عرض الصفحة ---------- */
-function pageHTML(p) {
-  const start = Q.ps[p - 1], end = p < 604 ? Q.ps[p] : Q.N;
-  let li = bs(Q.ls, start), k = bs(Q.as, start), h = '';
-  for (; li < Q.ls.length && Q.ls[li] < end; li++) {
-    const a = Q.ls[li], b = li + 1 < Q.ls.length ? Q.ls[li + 1] : Q.N;
-    const si = Q.ssMap.get(a);
-    if (si !== undefined) {
-      h += `<div class="sh">سُورَةُ ${esc(sName(si))}</div>`;
-      if (si !== 0 && Q.s[si][3]) h += `<div class="ln bs"><span class="in">${Q.toks.slice(0, 4).map(esc).join(' ')}</span></div>`;
-    }
-    h += '<div class="ln"><span class="in">';
-    for (let pos = a; pos < b; pos++) {
-      while (k + 1 < Q.A && Q.as[k + 1] <= pos) k++;
-      if (pos > a) h += ' ';
-      h += `<span class="w" data-k="${k}">${esc(Q.toks[pos])}</span>`;
-      if (pos === ayEnd(k)) h += ` <span class="n" data-k="${k}">${marker(Q.ayN[k])}</span>`;
-    }
-    h += '</span></div>';
+// وضع «المصحف»: سطور مصحف المدينة كما في قاعدة بيانات quran.com لخطوط مجمع الملك فهد QCF V1،
+// لكل صفحة خطها الخاص وكل كلمة حرف واحد مرسوم مسبقاً، فيبدأ كل سطر وينتهي كما في المطبوع.
+const QF = {
+  ok: new Set(), wait: new Map(),
+  fam: (p) => 'qcf' + p,
+  url: (p) => `fonts/qcf/p${String(p).padStart(3, '0')}.woff2`,
+  load(p) {
+    if (this.ok.has(p)) return Promise.resolve(true);
+    if (this.wait.has(p)) return this.wait.get(p);
+    const pr = (async () => {
+      try {
+        const f = new FontFace(this.fam(p), `url(${this.url(p)}) format("woff2")`, { display: 'block' });
+        await f.load(); document.fonts.add(f); this.ok.add(p); return true;
+      } catch (e) { return false; } finally { this.wait.delete(p); }
+    })();
+    this.wait.set(p, pr);
+    return pr;
+  },
+  bsml: null, bOK: false,
+  loadB() {
+    if (!this.bsml) this.bsml = (async () => { try { const f = new FontFace('qcfb', 'url(fonts/qcf/bsml.woff2) format("woff2")', { display: 'block' }); await f.load(); document.fonts.add(f); this.bOK = true; return true; } catch (e) { this.bsml = null; return false; } })();
+    return this.bsml;
   }
+};
+const UPM = 2048;
+
+// سطر العنوان: إطار الزخرفة ثم «سورة» واسم السورة من خط QCF_BSML
+function qHead(x, glyphs) {
+  return `<div class="ql qh${glyphs ? '' : ' qt'}"><span class="qo">${glyphs ? Q.M.hb[0] : ''}</span><span class="qn">${glyphs ? x.g : ''}</span></div>`;
+}
+function qcfHTML(p, glyphs) {
+  const pg = Q.M.p[p - 1];
+  let h = '', si = Q.ayS[bs(Q.as, Q.ps[p - 1])];
+  pg.l.forEach((x, li) => {
+    if (x.t === 's') {
+      // اسم السورة التي يبدأ عندها السطر التالي
+      const nx = pg.l.slice(li + 1).find((y) => y.t === 'a');
+      const nsi = nx ? Q.ayS[nx.g[0][0]] : (p < 604 ? Q.ayS[bs(Q.as, Q.ps[p])] : si);
+      h += glyphs ? qHead(x, true) : `<div class="ql qh qt"><span class="qo"></span><span class="qn">سُورَةُ ${esc(sName(nsi))}</span></div>`;
+      return;
+    }
+    if (x.t === 'b') {
+      h += glyphs ? `<div class="ql c qb">${esc(x.g)}</div>` : `<div class="ql c qb qt">${Q.toks.slice(0, 4).map(esc).join(' ')}</div>`;
+      return;
+    }
+    h += `<div class="ql${x.c ? ' c' : ''}${glyphs ? '' : ' qt'}">`;
+    for (const [k, codes, w0, w1, end] of x.g) {
+      if (glyphs) { for (const ch of codes) h += `<span class="qg" data-k="${k}">${ch}</span>`; }
+      else {
+        for (let i = w0; i >= 0 && i < w1; i++) h += `<span class="qg" data-k="${k}">${esc(Q.toks[i])}</span>`;
+        if (end) h += `<span class="qg n" data-k="${k}">${marker(Q.ayN[k])}</span>`;
+      }
+    }
+    h += '</div>';
+  });
   return h;
 }
+// الأحجام الكبيرة: نص الصفحة متصلاً بخط حفص
+function flowHTML(p) {
+  const start = Q.ps[p - 1], end = p < 604 ? Q.ps[p] : Q.N;
+  let h = '<div class="flowp">';
+  for (let k = bs(Q.as, start); k < Q.A && Q.as[k] < end; k++) {
+    const si = Q.ayS[k];
+    if (Q.ayN[k] === 1) {
+      h += `</div><div class="sh">سُورَةُ ${esc(sName(si))}</div>`;
+      if (si !== 0 && Q.s[si][3]) h += `<div class="bsl">${Q.toks.slice(0, 4).map(esc).join(' ')}</div>`;
+      h += '<div class="flowp">';
+    }
+    for (let i = Q.as[k]; i <= ayEnd(k); i++) h += `<span class="w" data-k="${k}">${esc(Q.toks[i])}</span> `;
+    h += `<span class="n" data-k="${k}">${marker(Q.ayN[k])}</span> `;
+  }
+  return h + '</div>';
+}
+function pageHTML(p) {
+  if (S.size > 0) return flowHTML(p);
+  return qcfHTML(p, QF.ok.has(p) && QF.bOK);
+}
 
-async function fitPage() {
-  const mus = $('#mus');
+// ملاءمة الصفحة للشاشة: ١٥ سطراً متساوية الارتفاع بلا تمرير، والخط يُحسب من عرض أطول سطر في الصفحة
+function fitPage() {
+  const mus = $('#mus'), rd = $('#reader'), pg = $('#page');
+  rd.classList.toggle('fit', S.size === 0);
+  mus.className = 'mus';
+  mus.style.cssText = '';
   if (S.size > 0) {
     mus.classList.add('flow');
     const base = Math.min(21, 20 * (mus.clientWidth - 2) / 346);
     mus.style.fontSize = (base * [1, 1.2, 1.4, 1.65][S.size]).toFixed(2) + 'px';
     return;
   }
-  mus.classList.remove('flow');
-  mus.classList.add('measure');
-  mus.style.fontSize = '20px';
-  mus.querySelectorAll('.ln').forEach((l) => l.style.fontSize = '');
-  const lines = [...mus.querySelectorAll('.ln:not(.bs) .in')];
-  let max = 0; const ws = lines.map((el) => { const w = el.getBoundingClientRect().width; if (w > max) max = w; return w; });
-  const avail = mus.clientWidth - 2;
-  let fs = max > 0 ? 20 * avail / max * 0.985 : 20;
-  fs = fitPage.p <= 2 ? Math.min(fs, 30) : Math.max(17.5, Math.min(fs, 22.5));
+  const p = fitPage.p, M = Q.M.p[p - 1];
+  const glyphs = !mus.querySelector('.qt');
+  mus.classList.add('qcf');
+  if (glyphs) mus.style.fontFamily = `"${QF.fam(p)}"`;
+  else mus.classList.add('fb');
+  // المساحة المتاحة
+  const cs = getComputedStyle(pg), wrap = getComputedStyle(pg.parentNode);
+  const padV = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) + parseFloat(wrap.paddingTop) + parseFloat(wrap.paddingBottom);
+  const H = Math.max(240, rd.clientHeight - padV - $('.pfoot').offsetHeight - 1);
+  const W = mus.clientWidth;
+  const lh15 = H / 15;
+  const nl = M.l.length;
+  // حجم خط الصفحات العادية: لا يتجاوز عرض الصفحة ولا ارتفاع السطر
+  const fsW = W * UPM / M.wm * 0.995;
+  let fs = Math.min(fsW, lh15 / 1.42);
+  let lh = lh15;
+  if (nl < 15) { lh = Math.min(H / (nl + 1), lh15 * 1.6); fs = Math.min(fsW, lh / 1.45, W * UPM / 29000 * 1.25); }
+  mus.style.height = H + 'px';
+  mus.style.setProperty('--lh', lh.toFixed(2) + 'px');
   mus.style.fontSize = fs.toFixed(2) + 'px';
-  lines.forEach((el, i) => {
-    const ln = el.parentNode, w = ws[i] * fs / 20;
-    ln.style.fontSize = w > avail ? (fs * avail / w * 0.99).toFixed(2) + 'px' : '';
-    ln.classList.toggle('c', fitPage.p <= 2 || ws[i] < max * 0.5);
-  });
-  mus.classList.remove('measure');
+  const textW = fs * M.wm / UPM;
+  mus.style.setProperty('--tw', Math.min(W, textW).toFixed(1) + 'px');
+  // إطار العنوان بعرض السطر
+  mus.style.setProperty('--fo', (Math.min(W, Math.max(textW, fs * 29000 / UPM)) * UPM / Q.M.hb[1]).toFixed(2) + 'px');
+  if (!glyphs) {
+    // عرض احتياطي بخط حفص ريثما يُحمَّل خط الصفحة: نفس السطور، ويُصغَّر السطر الطويل وحده
+    const hf = Math.min(lh / 1.95, 22);
+    mus.style.fontSize = hf.toFixed(2) + 'px';
+    mus.querySelectorAll('.ql:not(.qh)').forEach((l) => {
+      l.style.fontSize = '';
+      const w = [...l.children].reduce((a, c) => a + c.getBoundingClientRect().width, 0) + l.children.length * hf * 0.25;
+      if (w > W) l.style.fontSize = (hf * W / w * 0.98).toFixed(2) + 'px';
+    });
+  }
 }
 
+let showSeq = 0;
 async function showPage(p, dir) {
   p = Math.max(1, Math.min(604, p | 0));
+  const seq = ++showSeq;
   const pg = $('#page');
-  if (dir) { pg.className = 'page out-' + dir; await new Promise((r) => setTimeout(r, 160)); }
+  if (S.size === 0 && !QF.ok.has(p)) {
+    // ننتظر خط الصفحة قليلاً (يكون محفوظاً عادة) قبل العرض الاحتياطي
+    await Promise.race([Promise.all([QF.load(p), QF.loadB()]), new Promise((r) => setTimeout(r, 1500))]);
+    if (seq !== showSeq) return;
+  }
+  if (dir) { pg.className = 'page out-' + dir; await new Promise((r) => setTimeout(r, 160)); if (seq !== showSeq) return; }
   S.page = p; fitPage.p = p;
   $('#mus').innerHTML = pageHTML(p);
-  await fitPage();
+  fitPage();
   markClasses();
   const start = Q.ps[p - 1];
   const si = Q.ayS[bs(Q.as, start)];
@@ -595,6 +709,13 @@ async function showPage(p, dir) {
   $('#reader').scrollTop = 0;
   if (dir) { pg.className = 'page in-' + dir; pg.offsetWidth; pg.className = 'page'; }
   saveSettings();
+  if (S.size === 0) {
+    if (!(QF.ok.has(p) && QF.bOK)) {
+      Promise.all([QF.load(p), QF.loadB()]).then(([a, b]) => { if (a && b && S.page === p && seq === showSeq && S.size === 0) { $('#mus').innerHTML = pageHTML(p); fitPage(); markClasses(); } });
+    }
+    // تجهيز الصفحات المجاورة
+    setTimeout(() => { [p + 1, p - 1, p + 2].forEach((q) => { if (q >= 1 && q <= 604) QF.load(q); }); }, 400);
+  }
 }
 function markClasses() {
   $$('#mus .sel, #mus .play').forEach((e) => e.classList.remove('sel', 'play'));
@@ -891,6 +1012,33 @@ async function storageInfo() {
   try { const e = await navigator.storage.estimate(); extra = ` · نحو ${ar(Math.round(e.usage / 1048576))} م.ب مستخدمة`; } catch (e) {}
   $('#stInfo').textContent = `${ar(n)} ملف صوتي محفوظ${extra}`;
 }
+async function qfCount() {
+  try { const c = await caches.open(QF_CACHE); const ks = await c.keys(); return ks.filter((r) => /fonts\/qcf\/p\d+\.woff2/.test(r.url)).length; } catch (e) { return -1; }
+}
+const QF_CACHE = 'hifz-qcf';
+async function qfInfo() {
+  const n = await qfCount();
+  if (n >= 0) $('#qfInfo').textContent = n >= 604 ? 'صفحات المصحف الـ٦٠٤ كلها محفوظة وتعمل دون إنترنت.' : `${ar(n)} من ٦٠٤ صفحة محفوظة. تُحفظ كل صفحة تفتحها تلقائياً.`;
+  $('#qfAll').hidden = n >= 604;
+}
+async function qfDownloadAll() {
+  const b = $('#qfAll'), pr = $('#qfProg');
+  if (b.disabled) return;
+  b.disabled = true; pr.style.display = 'block';
+  let c; try { c = await caches.open(QF_CACHE); } catch (e) { b.disabled = false; return; }
+  let done = 0, fail = 0, i = 1;
+  const work = async () => {
+    while (i <= 604) {
+      const url = QF.url(i++);
+      try { if (!(await c.match(url))) { const r = await fetch(url); if (!r.ok) throw 0; await c.put(url, r); } } catch (e) { fail++; }
+      done++; pr.firstElementChild.style.width = (done / 604 * 100) + '%';
+    }
+  };
+  await Promise.all([work(), work(), work(), work()]);
+  b.disabled = false; pr.style.display = 'none';
+  toast(fail ? `تعذّر تحميل ${ar(fail)} صفحة. أعد المحاولة مع اتصال بالإنترنت.` : 'حُفظت صفحات المصحف كلها');
+  qfInfo();
+}
 function buildSettings() {
   seg('#sgTheme', [['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']], 'theme', applyTheme);
   seg('#sgSize', [[0, 'المصحف'], [1, 'كبير'], [2, 'أكبر'], [3, 'الأكبر']], 'size', () => showPage(S.page));
@@ -901,13 +1049,14 @@ function buildSettings() {
   seg('#sgRepR', [[1, '١'], [2, '٢'], [3, '٣'], [5, '٥'], [10, '١٠'], [0, '∞']], 'repR');
   seg('#sgPause', [[0, 'بلا'], [2, '٢ث'], [4, '٤ث'], [8, '٨ث'], ['len', 'بطول الآية']], 'pause');
   seg('#sgRate', [[0.75, '×٠٫٧٥'], [0.9, '×٠٫٩'], [1, '×١'], [1.25, '×١٫٢٥'], [1.5, '×١٫٥']], 'rate', () => { if (P.on && !P.sil) au.playbackRate = S.rate; });
-  $('#setBtn').onclick = () => { storageInfo(); $('#remTime').value = S.remTime; $('#remCal').href = calLink(); sheet('#setSheet'); };
+  $('#setBtn').onclick = () => { storageInfo(); qfInfo(); $('#remTime').value = S.remTime; $('#remCal').href = calLink(); sheet('#setSheet'); };
   $('#remTime').onchange = () => { S.remTime = $('#remTime').value || '20:00'; saveSettings(); DB.set('kv', 'remind', { on: S.remind, time: S.remTime }); $('#remCal').href = calLink(); };
   $('#remOn').onclick = enableNotif;
   $('#remIcs').onclick = icsFile;
   $('#bkSave').onclick = backup;
   $('#bkLoad').onchange = (e) => { const f = e.target.files[0]; if (f) restore(f); e.target.value = ''; };
   $('#stClear').onclick = async () => { await DB.clear('audio'); storageInfo(); toast('حُذف الصوت المحفوظ'); };
+  $('#qfAll').onclick = qfDownloadAll;
 }
 let deferredInstall = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; $('#instWrap').hidden = false; });
@@ -925,6 +1074,8 @@ $('#reader').addEventListener('touchend', (e) => {
 }, { passive: true });
 document.addEventListener('keydown', (e) => { if (openSheet) { if (e.key === 'Escape') closeSheet(); return; } if (e.key === 'ArrowLeft') next(); if (e.key === 'ArrowRight') prev(); if (e.key === ' ') { e.preventDefault(); $('#bPlay').click(); } });
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => showPage(S.page), 200); });
+let rH = 0;
+if (window.ResizeObserver) new ResizeObserver(() => { const h = $('#reader').clientHeight; if (Q && fitPage.p && Math.abs(h - rH) > 2) { rH = h; clearTimeout(rT); rT = setTimeout(fitPage, 60); } }).observe($('#reader'));
 
 /* ---------- التسميع الصوتي ---------- */
 const MODELS = {

@@ -1,6 +1,7 @@
 // خدمة العمل دون إنترنت: تخزين ملفات التطبيق والمصحف والخط.
 // الصوت يُخزَّن في IndexedDB، ونموذج التعرف تخزّنه مكتبة transformers.js في ذاكرتها الخاصة (لا نحذفها عند التحديث).
-const VERSION = 'hifz-v3.0.0';
+const VERSION = 'hifz-v3.1.0';
+const QF_CACHE = 'hifz-qcf'; // خطوط صفحات المصحف: تبقى عبر التحديثات
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +9,8 @@ const ASSETS = [
   './asr-worker.js',
   './manifest.webmanifest',
   './data/quran.json',
+  './data/mushaf.json',
+  './fonts/qcf/bsml.woff2',
   './data/tafsir.json',
   './fonts/hafs.ttf',
   './icons/icon-192.png',
@@ -23,7 +26,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('hifz-') && k !== VERSION && k !== VERSION + '-lib').map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('hifz-') && k !== VERSION && k !== VERSION + '-lib' && k !== QF_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -38,6 +41,11 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+  // خط كل صفحة يُحفظ عند أول فتح لها
+  if (/\/fonts\/qcf\/p\d+\.woff2$/.test(url.pathname)) {
+    e.respondWith(caches.open(QF_CACHE).then((c) => c.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(

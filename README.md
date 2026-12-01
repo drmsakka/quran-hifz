@@ -4,6 +4,7 @@
 - `index.html` — التطبيق كاملاً (واجهة + منطق)
 - `data/quran.json` — نص مصحف المدينة (حفص) من بيانات مجمع الملك فهد UthmanicHafs v3.0
 - `fonts/hafs.ttf` — خط KFGQPC HAFS Uthmanic Script v3.0
+- `data/mushaf.json` + `fonts/qcf/` — صفحات مصحف المدينة سطراً بسطر (١٥ سطراً): خطوط صفحات مجمع الملك فهد QCF V1 وسطورها من قاعدة بيانات quran.com (github.com/quran/quran.com-images). يُعاد بناؤها بـ `python3 tools/build_mushaf.py <مسار quran.com-images>`
 - `sw.js` + `manifest.webmanifest` + `icons/` — التثبيت والعمل دون إنترنت
 
 ## التشغيل على الجوال
