@@ -88,9 +88,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .bottom .main span{color:var(--acc);font-weight:600}
 
 /* النوافذ السفلية */
-.shade{position:fixed;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .shade.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;inset-inline:0;bottom:0;max-height:88dvh;background:var(--sheet);border-radius:20px 20px 0 0;box-shadow:var(--shadow);transform:translateY(105%);transition:transform .25s ease;z-index:21;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.sheet{position:fixed;inset-inline:0;bottom:0;max-height:88dvh;background:var(--sheet);border-radius:20px 20px 0 0;box-shadow:var(--shadow);transform:translateY(105%);transition:transform .25s ease;z-index:41;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 .sheet.on{transform:none}
 .sheet .hd{display:flex;align-items:center;gap:8px;padding:10px 12px 6px 6px;flex:none}
 .sheet .hd h2{flex:1;margin:0;font-size:19px;font-weight:700}
@@ -128,7 +128,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
 .prog{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px;display:none}
 .prog.on{display:block}
 .prog i{display:block;height:100%;width:0;background:var(--acc2)}
-.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .pg{display:flex;gap:8px;align-items:center}
 .pg input[type=range]{flex:1;accent-color:var(--acc2);height:40px}
@@ -165,6 +165,46 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .sum div{background:var(--bg);border-radius:12px;padding:10px 4px;text-align:center;font-size:13px;color:var(--muted)}
 .sum b{display:block;font-size:24px;color:var(--ink)}
+#tsm{z-index:32}#wd{z-index:28}
+.badge{position:absolute;top:4px;left:4px;min-width:20px;height:20px;border-radius:10px;background:#d9534f;color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.ibtn{position:relative}
+.tabs.t4{grid-template-columns:repeat(4,1fr);padding-top:8px}
+.tabs.t3{padding-top:8px}
+.wsec{margin:14px 0}
+.wsec h3{font-size:17px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.wsec h3 small{color:var(--muted);font-weight:400;font-size:14px}
+.rv{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:60px}
+.rv b{display:block;font-size:16px}.rv small{color:var(--muted);font-size:13px}
+.rv .ghost{flex:none}
+.ghost.pri2{background:var(--acc);border-color:var(--acc);color:#fff}:root.dark .ghost.pri2{color:#0e1413}
+.ghost.onb{background:var(--gold);border-color:var(--gold);color:#fff}
+.juzg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.juzg button{min-height:46px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.juzg button.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12.5px;color:var(--muted);margin:6px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:4px}
+.mrow{display:flex;align-items:center;gap:6px;margin:3px 0}
+.mj{width:22px;font-size:12px;color:var(--muted);text-align:center;flex:none}
+.mcells{display:flex;flex-wrap:wrap;gap:3px;flex:1}
+.mc{width:calc((100% - 69px)/24);min-width:10px;aspect-ratio:1;border-radius:3px;padding:0}
+.c0{background:var(--line)}.cp{background:repeating-linear-gradient(45deg,var(--line),var(--line) 3px,#b9d8cb 3px,#b9d8cb 5px)}
+.c1{background:#d9534f}.c2{background:#e3a73b}.c3{background:#a8d5bf}.c4{background:#4fa58b}.c5{background:#1f6b55}
+.mc.due{outline:2px solid var(--gold);outline-offset:-1px}
+.tip{color:var(--muted);font-size:14px;margin:8px 2px}
+.hzt{font-family:"Hafs";font-size:25px;line-height:2.25;text-align:justify;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.hid{color:transparent!important;background:var(--line);border-radius:6px;cursor:pointer}
+.hid.peek{color:var(--ink)!important;background:var(--goldsoft)}
+.fl{color:var(--acc2);cursor:pointer}.fl.peek{color:var(--ink)}
+.tx.marking .w{border-bottom:1px dashed var(--muted);cursor:pointer}
+.tsbtns2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tsbtns2 button{min-height:52px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:15px}
+.tsbtns2 button.pri,.tsbtns button.gok{background:var(--acc);border-color:var(--acc);color:#fff}
+:root.dark .tsbtns2 button.pri,:root.dark .tsbtns button.gok{color:#0e1413}
+.tsbtns button.gmid{background:#e3a73b;border-color:#e3a73b;color:#fff}.tsbtns button.gbad{background:#c62828;border-color:#c62828;color:#fff}
+.midc{color:#c68a1e;font-weight:700}
+.tafh{font-size:16px;margin:16px 0 6px;color:var(--acc)}.tafh small{color:var(--muted);font-weight:400;font-size:12.5px}
+.taf{font-size:16.5px;line-height:1.9}
+.qw{font-family:"Hafs";font-size:19px;color:var(--acc2)}
 @media (prefers-reduced-motion:reduce){.page,.sheet,.shade{transition:none}}
 @media (min-width:700px){.pagewrap{max-width:640px;margin:0 auto}}
 </style>
@@ -176,6 +216,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
       <span class="sname" id="tSurah">…</span>
       <span class="meta" id="tMeta"></span>
     </button>
+    <button class="ibtn" id="wdBtn" aria-label="ورد اليوم"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg><span class="badge" id="wdBadge" hidden></span></button>
     <button class="ibtn" id="setBtn" aria-label="الإعدادات">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
@@ -232,10 +273,12 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
     <div class="acts">
       <button id="aPlayFrom"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>استمع من هذه الآية إلى آخر السورة</button>
       <button id="aRepeatOne"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>كرّر هذه الآية</button>
+      <button id="aHifz"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h7M9 12h5"/></svg>احفظ من هذه الآية</button>
       <button id="aTasmee"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>سمّع من هذه الآية</button>
       <button id="aStart"><svg viewBox="0 0 24 24"><path d="M5 4v16"/><path d="M5 12h14"/><path d="M14 7l5 5-5 5"/></svg>اجعلها بداية المقطع</button>
       <button id="aEnd"><svg viewBox="0 0 24 24"><path d="M19 4v16"/><path d="M19 12H5"/><path d="M10 7l-5 5 5 5"/></svg>اجعلها نهاية المقطع</button>
     </div>
+    <div id="ayTaf"></div>
   </div>
 </section>
 
@@ -303,6 +346,43 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
   </div>
 </section>
 
+<!-- مراجعة صفحة -->
+<section class="sheet" id="rvSheet" aria-label="مراجعة">
+  <div class="grab"></div>
+  <div class="hd"><h2 id="rvTitle"></h2><button class="ibtn x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bd">
+    <p class="hint" id="rvInfo" style="margin-top:0"></p>
+    <div class="acts">
+      <button id="rvTasmee"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>تسميع صوتي للصفحة</button>
+      <button id="rvTest"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>اختبار ذاتي للصفحة</button>
+      <button id="rvOpen"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg>افتح الصفحة في المصحف</button>
+    </div>
+    <div class="field">أو قيّم قراءتك من حفظك مباشرة</div>
+    <div class="tsbtns" id="rvGrades"><button data-g="3" class="gok">متقن</button><button data-g="2" class="gmid">متردد</button><button data-g="1" class="gbad">أخطأت</button></div>
+  </div>
+</section>
+
+<!-- ورد اليوم -->
+<section class="tsm" id="wd" aria-label="ورد اليوم">
+  <header class="top">
+    <button class="ibtn" id="wdClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="info" style="pointer-events:none"><span class="sname">ورد اليوم</span><span class="meta" id="wdDate"></span></div>
+  </header>
+  <div class="tabs t3" id="wdTabs"><button data-t="today" class="on">اليوم</button><button data-t="plan">الخطة</button><button data-t="map">الخريطة</button></div>
+  <div class="body" id="wdBody"></div>
+</section>
+
+<!-- جلسة الحفظ -->
+<section class="tsm" id="hz" aria-label="الحفظ">
+  <header class="top">
+    <button class="ibtn" id="hzClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="info" style="pointer-events:none"><span class="sname" id="hzTitle">حفظ</span><span class="meta" id="hzMeta"></span></div>
+  </header>
+  <div class="tabs t4" id="hzTabs"><button data-s="listen">١ استماع</button><button data-s="read">٢ قراءة</button><button data-s="hide">٣ إخفاء</button><button data-s="recite">٤ تسميع</button></div>
+  <div class="body" id="hzBody"></div>
+  <div class="tsctl" id="hzCtl"></div>
+</section>
+
 <!-- الإعدادات -->
 <section class="sheet" id="setSheet" aria-label="الإعدادات">
   <div class="grab"></div>
@@ -320,6 +400,13 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
     <div class="seg" id="sgBasm"></div>
     <div class="field">إبقاء الشاشة مضاءة أثناء التشغيل</div>
     <div class="seg" id="sgWake"></div>
+    <div class="field">التذكير اليومي</div>
+    <div class="row"><input type="time" id="remTime" style="font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"><button class="ghost" id="remOn">تفعيل الإشعار</button></div>
+    <div class="row" style="margin-top:8px"><a class="ghost" id="remCal" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">أضف إلى تقويم Google</a><button class="ghost" id="remIcs">ملف تقويم (ics)</button></div>
+    <p class="hint" id="remInfo">يذكّرك إن لم تُنجز وردك. التقويم أدقّ في التوقيت.</p>
+    <div class="field">النسخ الاحتياطي</div>
+    <div class="row"><button class="ghost" id="bkSave">حفظ نسخة احتياطية</button><label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">استعادة من ملف<input type="file" id="bkLoad" accept="application/json,.json" hidden></label></div>
+    <p class="hint">تشمل المحفوظ والمراجعة والأخطاء والإعدادات (دون ملفات الصوت).</p>
     <div class="field">الصوت المحفوظ على الجهاز</div>
     <p class="hint" id="stInfo"></p>
     <div class="row" style="margin-top:8px"><button class="ghost" id="stClear">حذف الصوت المحفوظ</button></div>
@@ -327,6 +414,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
     <div class="srcnote">
       النص: مصحف المدينة برواية حفص، بيانات مجمع الملك فهد لطباعة المصحف الشريف (UthmanicHafs الإصدار ٣) مع خطّه العثماني، وتمت مطابقة جميع الآيات (٦٢٣٦) حرفياً مع نص تنزيل العثماني.<br>
       الصوت: الشيخ محمد صديق المنشاوي (مرتّل) من everyayah.com.<br>
+      التفسير الميسر ومعاني الكلمات (الميسر في غريب القرآن): من بيانات quran.com.<br>
       كل البيانات محفوظة على جهازك فقط.
     </div>
   </div>
@@ -356,12 +444,13 @@ const DB = {
   open() {
     return new Promise((res) => {
       try {
-        const r = indexedDB.open('hifz', 2);
+        const r = indexedDB.open('hifz', 3);
         r.onupgradeneeded = () => {
           const d = r.result;
           if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
           if (!d.objectStoreNames.contains('audio')) d.createObjectStore('audio');
           if (!d.objectStoreNames.contains('mistakes')) d.createObjectStore('mistakes', { autoIncrement: true });
+          if (!d.objectStoreNames.contains('pages')) d.createObjectStore('pages');
         };
         r.onsuccess = () => { this.db = r.result; res(true); };
         r.onerror = () => res(false);
@@ -380,6 +469,8 @@ const DB = {
   get(store, k) { return this.tx(store, 'readonly', (s) => s.get(k)); },
   set(store, k, v) { return this.tx(store, 'readwrite', (s) => s.put(v, k)); },
   add(store, v) { return this.tx(store, 'readwrite', (s) => s.add(v)); },
+  del(store, k) { return this.tx(store, 'readwrite', (s) => s.delete(k)); },
+  all(store) { return this.tx(store, 'readonly', (s) => s.getAll()); },
   count(store) { return this.tx(store, 'readonly', (s) => s.count()); },
   clear(store) { return this.tx(store, 'readwrite', (s) => s.clear()); },
   has(store, k) { return this.tx(store, 'readonly', (s) => s.getKey(k)).then((v) => v !== undefined); }
@@ -388,7 +479,8 @@ const DB = {
 /* ---------- الحالة والإعدادات ---------- */
 const S = {
   page: 1, theme: 'auto', size: 0, basm: 1, wake: 1,
-  repA: 3, repR: 1, pause: 0, rate: 1, r1: 0, r2: 6, t1: 0, t2: 6, asr: 'base'
+  repA: 3, repR: 1, pause: 0, rate: 1, r1: 0, r2: 6, t1: 0, t2: 6, asr: 'base',
+  plan: { dir: 'fwd', daily: 1, wdays: 7, farCap: 10 }, remTime: '20:00', remind: 0
 };
 let Q = null;          // بيانات المصحف
 let selK = null;       // الآية المحددة
@@ -419,6 +511,9 @@ async function loadData() {
   const ssMap = new Map(d.ss.map((p, i) => [p, i]));
   const im = d.im.split('|');
   Q = { toks, im, N, A, as: d.as, ls: d.ls, ps: d.ps, ss: d.ss, js: d.js, s: d.s, ayS, ayN, sFirst, ssMap };
+  Q.pageOfK = new Uint16Array(A); Q.pA = [];
+  { let pi = 0; for (let kk = 0; kk < A; kk++) { while (pi + 1 < 604 && Q.ps[pi + 1] <= Q.as[kk]) pi++; Q.pageOfK[kk] = pi + 1; } }
+  { let kk = 0; for (let p = 1; p <= 604; p++) { const a = kk; while (kk < A && Q.pageOfK[kk] === p) kk++; Q.pA.push([a, kk - 1]); } }
   Q.plain = d.s.map((s) => s[0].replace(/[ً-ٰٟۖ-ۭ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه'));
 }
 const bs = (arr, x) => { let lo = 0, hi = arr.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (arr[m] <= x) lo = m; else hi = m - 1; } return lo; };
@@ -518,9 +613,13 @@ function sheet(id) {
 function closeSheet(fromPop) {
   if (!openSheet) return;
   $(openSheet).classList.remove('on'); openSheet = null; $('#shade').classList.remove('on');
-  if (!fromPop && history.state && history.state.s) history.back();
+  if (!fromPop && history.state && history.state.s) { skipPop++; history.back(); }
 }
-window.addEventListener('popstate', () => closeSheet(true));
+let skipPop = 0;
+window.addEventListener('popstate', () => {
+  if (skipPop > 0) { skipPop--; return; }
+  if (openSheet) closeSheet(true); else if (typeof OV !== 'undefined' && OV.top()) OV.close(OV.top(), true);
+});
 $('#shade').onclick = () => closeSheet();
 $$('.sheet .x').forEach((b) => b.onclick = () => closeSheet());
 
@@ -560,7 +659,8 @@ function openAyah(k) {
   selK = k; markClasses();
   $('#ayTitle').textContent = `${sName(Q.ayS[k]).replace(/[ً-ٟ]/g, '')} — الآية ${ar(Q.ayN[k])}`;
   $('#ayText').textContent = ayText(k) + ' ' + marker(Q.ayN[k]);
-  sheet('#aySheet');
+  sheet('#aySheet'); $('#aySheet .bd').scrollTop = 0;
+  showTafsir(k);
 }
 $('#mus').addEventListener('click', (e) => { const t = e.target.closest('[data-k]'); if (t) openAyah(+t.dataset.k); });
 $('#aPlayFrom').onclick = () => { const k = selK; const si = Q.ayS[k]; closeSheet(); P.start(k, Q.sFirst[si] + Q.s[si][1] - 1); };
@@ -801,7 +901,12 @@ function buildSettings() {
   seg('#sgRepR', [[1, '١'], [2, '٢'], [3, '٣'], [5, '٥'], [10, '١٠'], [0, '∞']], 'repR');
   seg('#sgPause', [[0, 'بلا'], [2, '٢ث'], [4, '٤ث'], [8, '٨ث'], ['len', 'بطول الآية']], 'pause');
   seg('#sgRate', [[0.75, '×٠٫٧٥'], [0.9, '×٠٫٩'], [1, '×١'], [1.25, '×١٫٢٥'], [1.5, '×١٫٥']], 'rate', () => { if (P.on && !P.sil) au.playbackRate = S.rate; });
-  $('#setBtn').onclick = () => { storageInfo(); sheet('#setSheet'); };
+  $('#setBtn').onclick = () => { storageInfo(); $('#remTime').value = S.remTime; $('#remCal').href = calLink(); sheet('#setSheet'); };
+  $('#remTime').onchange = () => { S.remTime = $('#remTime').value || '20:00'; saveSettings(); DB.set('kv', 'remind', { on: S.remind, time: S.remTime }); $('#remCal').href = calLink(); };
+  $('#remOn').onclick = enableNotif;
+  $('#remIcs').onclick = icsFile;
+  $('#bkSave').onclick = backup;
+  $('#bkLoad').onchange = (e) => { const f = e.target.files[0]; if (f) restore(f); e.target.value = ''; };
   $('#stClear').onclick = async () => { await DB.clear('audio'); storageInfo(); toast('حُذف الصوت المحفوظ'); };
 }
 let deferredInstall = null;
@@ -933,7 +1038,7 @@ const TS = {
     P.stop();
     Object.assign(this, { on: true, k1: S.t1, k2: S.t2, cur: S.t1, H: [], raw: '', attempt: 1, prev: null, unclear: 0, queue: [], busy: false, prog: 0, ops: [], hintAt: -1, forced: false, msg: '' });
     this.res = new Map(); this.hints = new Set();
-    $('#tsm').classList.add('on');
+    if (!$('#tsm').classList.contains('on')) OV.open('#tsm', () => TS.close(true));
     $('#tsTitle').textContent = 'التسميع';
     $('#tsMeta').textContent = `${plainName(Q.ayS[this.k1])} ${ar(Q.ayN[this.k1])} – ${Q.ayS[this.k2] !== Q.ayS[this.k1] ? plainName(Q.ayS[this.k2]) + ' ' : ''}${ar(Q.ayN[this.k2])}`;
     $('#tsCtl').hidden = true;
@@ -1108,12 +1213,16 @@ const TS = {
     this.render();
     $('#tsBody').insertAdjacentHTML('beforeend', `<div class="dlbox"><b>انتهى التسميع</b><div class="sum"><div><b>${ar(ok)}</b>متقنة</div><div><b>${ar(ok2)}</b>بعد الإعادة</div><div><b>${ar(err)}</b>فيها خطأ</div></div><span class="hint">سُجّلت الأخطاء لتدخل في جدول المراجعة.</span><button class="big" id="tsAgain">أعد التسميع</button></div>`);
     $('#tsAgain').onclick = () => { this.close(); this.open(this.k1, this.k2); };
+    const gm = new Map(); this.res.forEach((r, k) => gm.set(k, r.kind === 'ok' ? 3 : r.kind === 'ok2' ? 2 : 1));
+    if (gm.size) PR.applyAyahGrades(gm).then(paintBadge);
     $('#tsCtl').hidden = true;
     $('#tsBody').scrollTop = $('#tsBody').scrollHeight;
   },
-  close() {
+  close(internal) {
+    if (!internal) { OV.close('#tsm'); return; }
     this.on = false; this.phase = 'idle'; MIC.stop(); P.stop(); clearInterval(this.timer); this.lock(false);
-    $('#tsm').classList.remove('on');
+    if ($('#hz').classList.contains('on')) HZ.render();
+    if ($('#wd').classList.contains('on')) WD.render();
   },
   async lock(on) {
     try {
@@ -1209,6 +1318,430 @@ async function paintModelLine() {
   $('#tModel').textContent = ready ? `نموذج التعرف (${M.name}) محفوظ على الجهاز ويعمل دون إنترنت.` : `في المرة الأولى يُحمَّل نموذج التعرف (${M.name}، نحو ${ar(M.mb)} م.ب) مرة واحدة.`;
 }
 
+/* ---------- التواريخ ---------- */
+const dkey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const addDays = (key, n) => { const [y, m, d] = key.split('-').map(Number); return dkey(new Date(y, m - 1, d + n)); };
+const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const fmtG = (key) => new Date(key + 'T12:00:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-arab', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtH = (key) => { try { return new Date(key + 'T12:00:00').toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+const ayLabel = (k1, k2) => `${plainName(Q.ayS[k1])} ${ar(Q.ayN[k1])}${k2 > k1 ? (Q.ayS[k2] !== Q.ayS[k1] ? ' – ' + plainName(Q.ayS[k2]) + ' ' : '–') + ar(Q.ayN[k2]) : ''}`;
+
+/* ---------- لوحة الطبقات (نوافذ كاملة) ---------- */
+const OV = {
+  stack: [],
+  open(id, onClose) { $(id).classList.add('on'); this.stack.push({ id, onClose }); history.pushState({ ov: id }, ''); },
+  close(id, fromPop) {
+    const i = this.stack.findIndex((o) => o.id === id); if (i < 0) return;
+    const o = this.stack.splice(i, 1)[0]; $(id).classList.remove('on');
+    if (o.onClose) o.onClose();
+    if (!fromPop && history.state && history.state.ov) { skipPop++; history.back(); }
+  },
+  top() { return this.stack.length ? this.stack[this.stack.length - 1].id : null; }
+};
+
+/* ---------- التقدم والمراجعة المتباعدة ---------- */
+const PR = {
+  mem: null, days: new Set(), pages: new Map(),
+  async load() {
+    const m = await DB.get('kv', 'mem');
+    this.mem = new Uint8Array(Q.A); if (m && m.length === Q.A) this.mem.set(m);
+    this.days = new Set((await DB.get('kv', 'days')) || []);
+    const all = (await DB.all('pages')) || [];
+    this.pages = new Map(all.map((r) => [r.p, r]));
+  },
+  saveMem() { return DB.set('kv', 'mem', this.mem); },
+  markDay() { const t = dkey(); if (!this.days.has(t)) { this.days.add(t); DB.set('kv', 'days', [...this.days]); } paintBadge(); },
+  streak() {
+    let s = 0, d = dkey(); if (!this.days.has(d)) d = addDays(d, -1);
+    while (this.days.has(d)) { s++; d = addDays(d, -1); }
+    let best = 0, run = 0, prev = null;
+    [...this.days].sort().forEach((k) => { run = prev && dayDiff(prev, k) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = k; });
+    return { s, best };
+  },
+  pageMem(p) { const [a, b] = Q.pA[p - 1]; if (a > b) return !!this.mem[Math.max(0, a - 1)]; for (let k = a; k <= b; k++) if (!this.mem[k]) return false; return true; },
+  pageAny(p) { const [a, b] = Q.pA[p - 1]; for (let k = a; k <= b; k++) if (this.mem[k]) return true; return false; },
+  newRec(p, extra) { return Object.assign({ p, reps: 0, ease: 2.5, iv: 0, due: addDays(dkey(), 1), lapses: 0, last: 0, lastDate: '', added: dkey() }, extra || {}); },
+  async markMem(ks, opts = {}) {
+    const touched = new Set();
+    ks.forEach((k) => { this.mem[k] = 1; touched.add(Q.pageOfK[k]); });
+    await this.saveMem();
+    let i = 0;
+    for (const p of touched) {
+      if (this.pageMem(p) && !this.pages.has(p)) {
+        const r = opts.old ? this.newRec(p, { iv: 14, reps: 2, due: addDays(dkey(), 1 + (i++ % 14)) }) : this.newRec(p);
+        this.pages.set(p, r); await DB.set('pages', p, r);
+      }
+    }
+    if (!opts.old) this.markDay();
+  },
+  async unmarkPage(p) {
+    const [a, b] = Q.pA[p - 1]; for (let k = a; k <= b; k++) this.mem[k] = 0;
+    await this.saveMem(); this.pages.delete(p); await DB.del('pages', p);
+  },
+  async grade(p, g) {
+    const t = dkey(), r = this.pages.get(p) || this.newRec(p);
+    if (g === 1) { r.iv = 1; r.lapses++; r.ease = Math.max(1.3, r.ease - 0.2); r.reps = 0; }
+    else if (g === 2) { r.iv = Math.max(1, Math.round(Math.max(1, r.iv) * 1.2)); r.ease = Math.max(1.3, r.ease - 0.15); r.reps++; }
+    else { r.iv = r.reps === 0 ? 1 : r.reps === 1 ? 3 : Math.round(Math.max(1, r.iv) * r.ease); r.reps++; }
+    r.iv = Math.min(r.iv, 180); r.due = addDays(t, r.iv); r.last = g; r.lastDate = t;
+    this.pages.set(p, r); await DB.set('pages', p, r); this.markDay();
+  },
+  // نتائج تسميع أو اختبار لكل آية ← تقييم الصفحات
+  async applyAyahGrades(gm) {
+    const ks = [...gm.keys()];
+    await this.markMem(ks);
+    const pg = new Map();
+    gm.forEach((g, k) => { const p = Q.pageOfK[k]; pg.set(p, Math.min(pg.get(p) || 3, g)); });
+    for (const [p, g] of pg) if (this.pages.has(p)) await this.grade(p, g);
+    this.markDay();
+  },
+  lists() {
+    const t = dkey(), near = [], far = [], done = [];
+    this.pages.forEach((r) => {
+      if (r.lastDate === t) done.push(r);
+      else if (r.due <= t) (r.iv < 7 ? near : far).push(r);
+    });
+    near.sort((a, b) => a.due < b.due ? -1 : 1); far.sort((a, b) => a.due < b.due ? -1 : 1);
+    return { near, far: far.slice(0, S.plan.farCap), farAll: far.length, done };
+  }
+};
+
+/* ---------- الخطة ---------- */
+const PLAN = {
+  order(dir) {
+    if (dir === 'rev') { const o = []; for (let si = 113; si >= 0; si--) for (let n = 1; n <= Q.s[si][1]; n++) o.push(Q.sFirst[si] + n - 1); return o; }
+    return Array.from({ length: Q.A }, (_, k) => k);
+  },
+  words: (k) => ayEnd(k) - Q.as[k] + 1,
+  remainWords() { let w = 0; for (let k = 0; k < Q.A; k++) if (!PR.mem[k]) w += this.words(k); return w; },
+  async today() {
+    const t = dkey(), saved = await DB.get('kv', 'memDay');
+    if (saved && saved.date === t && saved.dir === S.plan.dir) return saved;
+    const target = S.plan.daily * 128, o = this.order(S.plan.dir);
+    let i = 0; while (i < o.length && PR.mem[o[i]]) i++;
+    if (i >= o.length) return null;
+    const k1 = o[i]; let k2 = k1, w = this.words(k1);
+    while (w < target && i + 1 < o.length && !PR.mem[o[i + 1]]) {
+      const nk = o[i + 1];
+      if (Q.ayS[nk] !== Q.ayS[k2] && (S.plan.dir === 'rev' || w >= target * 0.4)) break;
+      if (nk !== k2 + 1) break;
+      i++; k2 = nk; w += this.words(nk);
+    }
+    const r = { date: t, dir: S.plan.dir, k1, k2 };
+    await DB.set('kv', 'memDay', r); return r;
+  },
+  finish() {
+    const rem = this.remainWords(); if (!rem) return null;
+    const study = Math.ceil(rem / (S.plan.daily * 128));
+    return { study, date: addDays(dkey(), Math.ceil(study * 7 / S.plan.wdays)) };
+  }
+};
+
+/* ---------- ورد اليوم ---------- */
+const WD = {
+  tab: 'today',
+  async open(tab) { this.tab = tab || this.tab; await this.render(); if (!$('#wd').classList.contains('on')) OV.open('#wd'); },
+  async render() {
+    $$('#wdTabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === this.tab));
+    const body = $('#wdBody');
+    if (this.tab === 'today') body.innerHTML = await this.todayHTML();
+    else if (this.tab === 'plan') body.innerHTML = this.planHTML();
+    else body.innerHTML = this.mapHTML();
+    if (this.tab === 'plan') this.bindPlan();
+  },
+  row(r) {
+    const [a, b] = pageRange(r.p);
+    const st = r.lastDate === dkey() ? `<span class="okc">✓ ${r.last === 3 ? 'متقنة' : r.last === 2 ? 'متردد' : 'أعدها غداً'}</span>` : `<button class="ghost" data-rv="${r.p}">راجِع</button>`;
+    return `<div class="rv"><div><b>صفحة ${ar(r.p)}</b><small>${esc(ayLabel(a, b))}</small></div>${st}</div>`;
+  },
+  async todayHTML() {
+    const { s, best } = PR.streak(), L = PR.lists(), port = await PLAN.today();
+    let h = `<div class="sum"><div><b>${ar(s)}</b>أيام متتالية</div><div><b>${ar(best)}</b>أطول سلسلة</div><div><b>${ar([...PR.pages.keys()].length)}</b>صفحة محفوظة</div></div>`;
+    h += '<div class="wsec"><h3>حفظ جديد</h3>';
+    if (!port) h += '<p class="hint">ما شاء الله، أتممت حفظ المصحف كله.</p>';
+    else {
+      const done = port.k1 !== undefined && PR.mem[port.k1] && PR.mem[port.k2];
+      h += `<div class="rv"><div><b>${esc(ayLabel(port.k1, port.k2))}</b><small>صفحة ${ar(pageOfAyah(port.k1))} · ${ar(port.k2 - port.k1 + 1)} ${port.k2 - port.k1 + 1 <= 10 && port.k2 > port.k1 ? 'آيات' : 'آية'}</small></div>${done ? '<span class="okc">✓ تم</span>' : `<button class="ghost pri2" data-hz="${port.k1},${port.k2}">ابدأ الحفظ</button>`}</div>`;
+    }
+    h += '</div>';
+    h += `<div class="wsec"><h3>مراجعة قريبة <small>${ar(L.near.length)}</small></h3>${L.near.length ? L.near.map((r) => this.row(r)).join('') : '<p class="hint">لا شيء مستحق اليوم.</p>'}</div>`;
+    h += `<div class="wsec"><h3>مراجعة بعيدة <small>${ar(L.far.length)}${L.farAll > L.far.length ? ' من ' + ar(L.farAll) : ''}</small></h3>${L.far.length ? L.far.map((r) => this.row(r)).join('') : '<p class="hint">لا شيء مستحق اليوم.</p>'}</div>`;
+    if (L.done.length) h += `<div class="wsec"><h3>أُنجز اليوم <small>${ar(L.done.length)}</small></h3>${L.done.map((r) => this.row(r)).join('')}</div>`;
+    if (!PR.pages.size) h += '<p class="hint" style="text-align:center">إن كنت تحفظ أجزاء من قبل، سجّلها من تبويب «الخطة» لتدخل في المراجعة.</p>';
+    return h;
+  },
+  planHTML() {
+    const pl = S.plan, f = PLAN.finish(), memP = PR.pages.size;
+    const opt = (key, list) => `<div class="seg" data-pk="${key}">${list.map(([v, t]) => `<button data-v="${v}" class="${String(pl[key]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+    let h = `<div class="dlbox" style="text-align:start"><b>محفوظك:</b> ${ar(memP)} صفحة من ٦٠٤ (${ar(Math.round(memP / 6.04))}٪)<br>`;
+    h += f ? `<b>الختم المتوقع:</b> ${fmtG(f.date)}<br><span class="hint">${fmtH(f.date)} · بعد ${ar(f.study)} يوم حفظ</span>` : '<b>أتممت الحفظ.</b>';
+    h += '</div>';
+    h += `<div class="field">بداية الحفظ</div>${opt('dir', [['fwd', 'من الفاتحة'], ['rev', 'من الناس (جزء عمّ أولاً)']])}`;
+    h += `<div class="field">مقدار الحفظ اليومي</div>${opt('daily', [[0.25, 'ربع صفحة'], [0.5, 'نصف صفحة'], [1, 'صفحة'], [2, 'صفحتان']])}`;
+    h += `<div class="field">أيام الحفظ في الأسبوع</div>${opt('wdays', [[7, '٧'], [6, '٦'], [5, '٥'], [4, '٤'], [3, '٣']])}`;
+    h += `<div class="field">حدّ المراجعة البعيدة يومياً</div>${opt('farCap', [[5, '٥ صفحات'], [10, '١٠'], [20, 'جزء'], [40, 'جزءان']])}`;
+    h += '<div class="field">سجّل ما حفظته سابقاً (بالجزء)</div><p class="hint">اضغط على الجزء المحفوظ كاملاً ليدخل جدول المراجعة البعيدة موزعاً على أسبوعين. ولتسجيل صفحات بعينها استخدم «تعديل» في الخريطة.</p>';
+    h += '<div class="juzg">' + Q.js.map((w, j) => { const [p1, p2] = this.juzPages(j); let all = true; for (let p = p1; p <= p2; p++) if (!PR.pageMem(p)) { all = false; break; } return `<button data-juz="${j}" class="${all ? 'on' : ''}">${ar(j + 1)}</button>`; }).join('') + '</div>';
+    return h;
+  },
+  juzPages(j) { const p1 = pageOfWord(Q.js[j]); const p2 = j < 29 ? pageOfWord(Q.js[j + 1]) - (Q.ps[pageOfWord(Q.js[j + 1]) - 1] === Q.js[j + 1] ? 1 : 0) : 604; return [p1, p2]; },
+  bindPlan() {
+    $$('#wdBody .seg').forEach((el) => el.onclick = async (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const k = el.dataset.pk; S.plan[k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; saveSettings();
+      await DB.set('kv', 'memDay', null); this.render();
+    });
+    $$('#wdBody [data-juz]').forEach((b) => b.onclick = async () => {
+      const j = +b.dataset.juz, [p1, p2] = this.juzPages(j);
+      if (b.classList.contains('on')) { for (let p = p1; p <= p2; p++) await PR.unmarkPage(p); toast('أُزيل الجزء ' + ar(j + 1) + ' من المحفوظ'); }
+      else { const ks = []; for (let p = p1; p <= p2; p++) { const [a, c] = Q.pA[p - 1]; for (let k = a; k <= c; k++) ks.push(k); } await PR.markMem(ks, { old: true }); toast('سُجّل الجزء ' + ar(j + 1) + ' محفوظاً'); }
+      await DB.set('kv', 'memDay', null); this.render(); paintBadge();
+    });
+  },
+  editMap: false,
+  mapHTML() {
+    const t = dkey();
+    let h = `<div class="row" style="justify-content:space-between;margin:8px 0"><span class="hint">اضغط صفحة لفتحها${this.editMap ? '' : ''}</span><button class="ghost${this.editMap ? ' onb' : ''}" id="mapEdit">${this.editMap ? 'إنهاء التعديل' : 'تعديل المحفوظ'}</button></div>`;
+    if (this.editMap) h += '<p class="hint" style="margin-top:0">وضع التعديل: اضغط الصفحة لتسجيلها محفوظة أو لإزالتها.</p>';
+    h += '<div class="legend"><span><i class="c0"></i>غير محفوظة</span><span><i class="c1"></i>تحتاج مراجعة</span><span><i class="c2"></i>متردد</span><span><i class="c3"></i>حديثة</span><span><i class="c4"></i>جيدة</span><span><i class="c5"></i>راسخة</span></div>';
+    for (let j = 0; j < 30; j++) {
+      const [p1, p2] = this.juzPages(j);
+      h += `<div class="mrow"><span class="mj">${ar(j + 1)}</span><div class="mcells">`;
+      for (let p = p1; p <= p2; p++) {
+        const r = PR.pages.get(p);
+        let c = 'c0';
+        if (r) c = r.last === 1 ? 'c1' : r.last === 2 ? 'c2' : r.iv >= 30 ? 'c5' : r.iv >= 7 ? 'c4' : 'c3';
+        else if (PR.pageAny(p)) c = 'cp';
+        if (r && r.due <= t && r.lastDate !== t) c += ' due';
+        h += `<button class="mc ${c}" data-p="${p}" aria-label="صفحة ${p}"></button>`;
+      }
+      h += '</div></div>';
+    }
+    return h;
+  }
+};
+$('#wdTabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { WD.tab = b.dataset.t; WD.render(); $('#wdBody').scrollTop = 0; } };
+$('#wdClose').onclick = () => OV.close('#wd');
+$('#wdBody').addEventListener('click', async (e) => {
+  const rv = e.target.closest('[data-rv]'), hz = e.target.closest('[data-hz]'), mc = e.target.closest('.mc'), me = e.target.closest('#mapEdit');
+  if (rv) RV.open(+rv.dataset.rv);
+  else if (hz) { const [a, b] = hz.dataset.hz.split(',').map(Number); HZ.open(a, b, { fromPlan: true }); }
+  else if (me) { WD.editMap = !WD.editMap; WD.render(); }
+  else if (mc) {
+    const p = +mc.dataset.p;
+    if (WD.editMap) {
+      if (PR.pages.has(p) || PR.pageMem(p)) await PR.unmarkPage(p);
+      else { const [a, c] = Q.pA[p - 1]; const ks = []; for (let k = a; k <= c; k++) ks.push(k); await PR.markMem(ks, { old: true }); }
+      WD.render(); paintBadge();
+    } else { OV.close('#wd'); showPage(p); }
+  }
+});
+async function paintBadge() {
+  const L = PR.lists(), n = L.near.length + L.far.length;
+  const port = Q ? await PLAN.today() : null;
+  const pend = n + (port && !(PR.mem[port.k1] && PR.mem[port.k2]) ? 1 : 0);
+  const b = $('#wdBadge'); b.textContent = ar(pend); b.hidden = !pend;
+}
+
+/* ---------- مراجعة صفحة ---------- */
+const RV = {
+  p: 0,
+  open(p) {
+    this.p = p; const [a, b] = pageRange(p), r = PR.pages.get(p);
+    $('#rvTitle').textContent = 'مراجعة صفحة ' + ar(p);
+    $('#rvInfo').textContent = `${ayLabel(a, b)}${r && r.iv ? ' · الفاصل الحالي ' + ar(r.iv) + ' يوم' : ''}`;
+    sheet('#rvSheet');
+  }
+};
+$('#rvTasmee').onclick = () => { const [a, b] = pageRange(RV.p); closeSheet(); setTimeout(() => TS.open(a, b), 260); };
+$('#rvTest').onclick = () => { const [a, b] = pageRange(RV.p); closeSheet(); setTimeout(() => HZ.open(a, b, { stage: 'test' }), 260); };
+$('#rvOpen').onclick = () => { closeSheet(); OV.close('#wd'); showPage(RV.p); };
+$('#rvGrades').onclick = async (e) => { const b = e.target.closest('[data-g]'); if (!b) return; await PR.grade(RV.p, +b.dataset.g); closeSheet(); toast('سُجّلت المراجعة'); if ($('#wd').classList.contains('on')) WD.render(); };
+
+/* ---------- جلسة الحفظ: استماع ← قراءة ← إخفاء ← تسميع ---------- */
+const BASE_RE = /[ء-يٱ-ۓۺ-ۿ]/;
+const NOJOIN = 'اأإآٱدذرزوؤءة';
+function firstLetter(tok) {
+  let pre = '', w = tok; const sp = tok.lastIndexOf(' '); if (sp > 0) { pre = tok.slice(0, sp + 1); w = tok.slice(sp + 1); }
+  let out = '', base = '', seen = false;
+  for (const c of w) { if (BASE_RE.test(c)) { if (seen) break; seen = true; base = c; } out += c; }
+  return pre + out + (NOJOIN.includes(base) ? '' : 'ـ');
+}
+const HZ = {
+  k1: 0, k2: 0, stage: 'listen', level: 1, reads: 0, opts: {}, test: null,
+  open(k1, k2, opts = {}) {
+    Object.assign(this, { k1, k2, opts, stage: opts.stage || 'listen', reads: 0, test: null });
+    $('#hzTitle').textContent = opts.stage === 'test' ? 'اختبار ذاتي' : 'حفظ';
+    $('#hzMeta').textContent = ayLabel(k1, k2);
+    $('#hzTabs').hidden = opts.stage === 'test' && !opts.fromPlan && !opts.fromHz;
+    if (this.stage === 'test') this.startTest();
+    this.render();
+    if (!$('#hz').classList.contains('on')) OV.open('#hz', () => { P.stop(); });
+  },
+  ks() { const a = []; for (let k = this.k1; k <= this.k2; k++) a.push(k); return a; },
+  wordsHTML(k, mode, cls = '') {
+    const toks = Q.toks.slice(Q.as[k], ayEnd(k) + 1);
+    return toks.map((t, j) => {
+      let inner = esc(t), c = 'w';
+      if (mode === 'half' && j % 2 === 1) c += ' hid';
+      else if (mode === 'first') inner = esc(firstLetter(t)), c += ' fl';
+      else if (mode === 'hidden') c += ' hid';
+      else if (mode === 'test') { if (j > 0) c += ' hid'; }
+      return `<span class="${c}" data-j="${j}" data-full="${mode === 'first' ? esc(t) : ''}">${inner}</span>`;
+    }).join(' ') + ` <span class="n">${marker(Q.ayN[k])}</span>`;
+  },
+  render() {
+    $$('#hzTabs button').forEach((b) => b.classList.toggle('on', b.dataset.s === this.stage || (this.stage === 'test' && b.dataset.s === 'recite')));
+    const body = $('#hzBody'), ctl = $('#hzCtl');
+    if (this.stage === 'test') return this.renderTest();
+    const mode = this.stage === 'hide' ? ['half', 'first', 'hidden'][this.level] : 'full';
+    let h = '';
+    if (this.stage === 'listen') h += '<p class="tip">استمع للمقطع بتركيز مع النظر في الآيات، ثلاث مرات على الأقل.</p>';
+    if (this.stage === 'read') h += '<p class="tip">اقرأ المقطع من المصحف بصوت مسموع مرات متتالية حتى يسهل عليك.</p>';
+    if (this.stage === 'hide') h += '<p class="tip">اقرأ من حفظك. اضغط أي كلمة مخفية لتظهر لحظات.</p>';
+    if (this.stage === 'recite') h += '<p class="tip">اختبر حفظك: تسميعاً صوتياً يصحّحه التطبيق، أو اختباراً ذاتياً تقيّم فيه نفسك.</p>';
+    h += `<div class="hzt mus2">${this.ks().map((k) => `<span class="ay" data-k="${k}">${this.wordsHTML(k, mode)}</span>`).join(' ')}</div>`;
+    body.innerHTML = h;
+    let c = '';
+    if (this.stage === 'listen') c = `<div class="tsbtns2"><button class="pri" id="hzPlay">${P.on ? 'إيقاف' : 'استمع للمقطع'}</button><button id="hzRep">إعدادات التكرار</button></div>`;
+    if (this.stage === 'read') c = `<div class="tsbtns2"><button class="pri" id="hzRead">قرأته (${ar(this.reads)})</button><button id="hzNext">التالي: الإخفاء</button></div>`;
+    if (this.stage === 'hide') c = `<div class="seg" id="hzLvl" style="justify-content:center;margin-bottom:8px">${['نصف الكلمات', 'أول حرف', 'إخفاء كامل'].map((t, i) => `<button data-v="${i}" class="${this.level === i ? 'on' : ''}">${t}</button>`).join('')}</div><div class="tsbtns2"><button id="hzLvlDown">أسهل</button><button class="pri" id="hzLvlUp">${this.level < 2 ? 'أصعب' : 'إلى التسميع'}</button></div>`;
+    if (this.stage === 'recite') c = `<div class="tsbtns2"><button class="pri" id="hzTs">تسميع صوتي</button><button class="pri" id="hzTest">اختبار ذاتي</button></div><button class="ghost" id="hzMark" style="width:100%;margin-top:8px">${this.ks().every((k) => PR.mem[k]) ? '✓ مسجّل كمحفوظ' : 'سجّل المقطع كمحفوظ'}</button>`;
+    ctl.innerHTML = c;
+    this.bindCtl();
+  },
+  bindCtl() {
+    const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
+    on('#hzPlay', () => { if (P.on) { P.stop(); } else P.start(this.k1, this.k2, { onEnd: () => this.render() }); setTimeout(() => this.render(), 50); });
+    on('#hzRep', () => { S.r1 = this.k1; S.r2 = this.k2; saveSettings(); openPlayer(); });
+    on('#hzRead', () => { this.reads++; this.render(); });
+    on('#hzNext', () => { this.stage = 'hide'; this.level = 0; this.render(); });
+    on('#hzLvlDown', () => { if (this.level > 0) { this.level--; this.render(); } });
+    on('#hzLvlUp', () => { if (this.level < 2) { this.level++; this.render(); } else { this.stage = 'recite'; this.render(); } });
+    const lv = $('#hzLvl'); if (lv) lv.onclick = (e) => { const b = e.target.closest('button'); if (b) { this.level = +b.dataset.v; this.render(); } };
+    on('#hzTs', () => { TS.open(this.k1, this.k2); });
+    on('#hzTest', () => { this.opts.fromHz = true; this.stage = 'test'; this.startTest(); this.render(); });
+    on('#hzMark', async () => { await PR.markMem(this.ks()); toast('سُجّل المقطع محفوظاً، وأُضيف إلى المراجعة'); this.render(); paintBadge(); });
+  },
+  // الاختبار الذاتي
+  startTest() { this.test = { i: 0, shown: false, res: new Map(), marking: false, bad: new Set() }; },
+  renderTest() {
+    const T = this.test, ks = this.ks(), body = $('#hzBody'), ctl = $('#hzCtl');
+    let h = '<p class="tip">تظهر أول كلمة من الآية. اقرأها من حفظك ثم اكشفها وقيّم نفسك. عند الخطأ اضغط الكلمة التي أخطأت فيها.</p>';
+    ks.forEach((k, i) => {
+      if (i > T.i) return;
+      const r = T.res.get(k);
+      if (r) {
+        const lab = r.g === 3 ? '<span class="okc">✓ متقن</span>' : r.g === 2 ? '<span class="midc">~ متردد</span>' : '<span class="errc">✗ خطأ</span>';
+        const toks = Q.toks.slice(Q.as[k], ayEnd(k) + 1);
+        h += `<div class="card"><div class="lb"><b>${ar(Q.ayN[k])}</b>${lab}</div><div class="tx">${toks.map((t, j) => r.bad.includes(j) ? `<span class="bad">${esc(t)}</span>` : esc(t)).join(' ')} ${marker(Q.ayN[k])}</div></div>`;
+      } else {
+        h += `<div class="card cur"><div class="lb"><b>${esc(plainName(Q.ayS[k]))} ${ar(Q.ayN[k])}</b><span>${T.marking ? 'اضغط موضع الخطأ' : 'الآن'}</span></div><div class="tx${T.marking ? ' marking' : ''}" id="tstx">${T.shown ? Q.toks.slice(Q.as[k], ayEnd(k) + 1).map((t, j) => `<span class="w${T.bad.has(j) ? ' bad' : ''}" data-j="${j}">${esc(t)}</span>`).join(' ') + ' ' + marker(Q.ayN[k]) : this.wordsHTML(k, 'test')}</div></div>`;
+      }
+    });
+    if (T.i >= ks.length) {
+      let ok = 0, mid = 0, bad = 0; T.res.forEach((r) => { if (r.g === 3) ok++; else if (r.g === 2) mid++; else bad++; });
+      h += `<div class="dlbox"><b>انتهى الاختبار</b><div class="sum"><div><b>${ar(ok)}</b>متقن</div><div><b>${ar(mid)}</b>متردد</div><div><b>${ar(bad)}</b>خطأ</div></div><span class="hint">${bad || mid ? 'أعد الحفظ أو الاختبار للآيات التي ترددت فيها أو أخطأت.' : 'أحسنت.'} سُجّلت النتيجة في جدول المراجعة.</span></div>`;
+    }
+    body.innerHTML = h;
+    const cur = body.querySelector('.card.cur'); if (cur) cur.scrollIntoView({ block: 'center' });
+    let c = '';
+    if (T.i < ks.length) {
+      if (!T.shown) c = '<div class="tsbtns2"><button class="pri" id="tsReveal" style="grid-column:1/-1">اكشف الآية</button></div>';
+      else if (T.marking) c = `<div class="tsbtns2"><button id="tsUnmark">إلغاء</button><button class="pri" id="tsBadDone">تم (${ar(T.bad.size)})</button></div>`;
+      else c = '<div class="tsbtns"><button data-g="3" class="gok">متقن</button><button data-g="2" class="gmid">متردد</button><button data-g="1" class="gbad">خطأ</button></div>';
+    } else c = `<div class="tsbtns2"><button id="tsAgain2">أعد الاختبار</button><button class="pri" id="tsDone2">تم</button></div>`;
+    ctl.innerHTML = c;
+    const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
+    on('#tsReveal', () => { T.shown = true; this.renderTest(); });
+    on('#tsUnmark', () => { T.marking = false; T.bad.clear(); this.renderTest(); });
+    on('#tsBadDone', () => this.rate(1));
+    on('#tsAgain2', () => { this.startTest(); this.renderTest(); });
+    on('#tsDone2', () => { if (this.opts.fromHz) { this.stage = 'recite'; this.render(); } else OV.close('#hz'); });
+    ctl.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => { const g = +b.dataset.g; if (g === 1) { T.marking = true; this.renderTest(); } else this.rate(g); });
+    const tx = $('#tstx'); if (tx && T.marking) tx.onclick = (e) => { const w = e.target.closest('[data-j]'); if (!w) return; const j = +w.dataset.j; T.bad.has(j) ? T.bad.delete(j) : T.bad.add(j); this.renderTest(); };
+  },
+  async rate(g) {
+    const T = this.test, k = this.ks()[T.i];
+    T.res.set(k, { g, bad: [...T.bad] });
+    if (g === 1) [...T.bad].forEach((w) => DB.add('mistakes', { k, w, type: 'self', t: Date.now() }));
+    T.i++; T.shown = false; T.marking = false; T.bad = new Set();
+    if (T.i >= this.ks().length) { const gm = new Map(); T.res.forEach((r, kk) => gm.set(kk, r.g)); await PR.applyAyahGrades(gm); paintBadge(); }
+    this.renderTest();
+  }
+};
+$('#hzClose').onclick = () => OV.close('#hz');
+$('#hzTabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; P.stop(); HZ.stage = b.dataset.s; if (HZ.stage === 'hide') HZ.level = 0; HZ.render(); };
+$('#hzBody').addEventListener('click', (e) => {
+  const w = e.target.closest('.hid, .fl'); if (!w || HZ.stage === 'test') return;
+  if (w.classList.contains('fl')) { const short = w.textContent; w.textContent = w.dataset.full; w.classList.add('peek'); setTimeout(() => { w.textContent = short; w.classList.remove('peek'); }, 2200); }
+  else { w.classList.add('peek'); setTimeout(() => w.classList.remove('peek'), 2200); }
+});
+$('#aHifz').onclick = () => { const k = selK, p = pageOfAyah(k), [, b] = pageRange(p); const end = Math.min(b, Q.sFirst[Q.ayS[k]] + Q.s[Q.ayS[k]][1] - 1); closeSheet(); setTimeout(() => HZ.open(k, Math.max(k, end)), 260); };
+$('#wdBtn').onclick = () => WD.open('today');
+
+/* ---------- التفسير الميسر ومعاني الكلمات ---------- */
+let TAF = null, tafLoading = null;
+function loadTafsir() {
+  if (TAF) return Promise.resolve(TAF);
+  if (!tafLoading) tafLoading = fetch('data/tafsir.json').then((r) => r.json()).then((d) => (TAF = d)).catch(() => { tafLoading = null; return null; });
+  return tafLoading;
+}
+function tafHTML(text) {
+  return esc(text).replace(/﴿([^﴾]*)﴾/g, '<span class="qw">﴿$1﴾</span>').replace(/\n+/g, '<br>');
+}
+async function showTafsir(k) {
+  const box = $('#ayTaf'); box.innerHTML = '<p class="hint">جارٍ تحميل التفسير…</p>';
+  const d = await loadTafsir();
+  if (selK !== k) return;
+  if (!d) { box.innerHTML = '<p class="hint">تعذّر تحميل التفسير. اتصل بالإنترنت مرة واحدة ليُحفظ على الجهاز.</p>'; return; }
+  let h = `<h3 class="tafh">التفسير الميسر</h3><div class="taf">${tafHTML(d.m[k] || '')}</div>`;
+  if (d.g[k]) h += `<h3 class="tafh">معاني الكلمات <small>الميسر في غريب القرآن</small></h3><div class="taf">${tafHTML(d.g[k])}</div>`;
+  box.innerHTML = h;
+}
+
+/* ---------- التذكير اليومي ---------- */
+async function enableNotif() {
+  if (!('Notification' in window)) return toast('هذا المتصفح لا يدعم الإشعارات');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') return toast('لم يُسمح بالإشعارات');
+  S.remind = 1; saveSettings(); await DB.set('kv', 'remind', { on: 1, time: S.remTime });
+  let ok = false;
+  try { const reg = await navigator.serviceWorker.ready; if (reg.periodicSync) { await reg.periodicSync.register('hifz-daily', { minInterval: 6 * 3600 * 1000 }); ok = true; } } catch (e) {}
+  $('#remInfo').textContent = ok ? 'فُعّلت الإشعارات. يتحقق التطبيق عدة مرات يومياً ويذكّرك إن لم تُنجز وردك بعد الوقت المحدد؛ التوقيت يقرره المتصفح، فللتذكير الدقيق أضفه إلى التقويم أيضاً.' : 'سُمح بالإشعارات، لكن المتصفح لا يدعم التحقق في الخلفية. أضف التذكير إلى التقويم ليصلك في وقته.';
+}
+function calLink() {
+  const [h, m] = S.remTime.split(':'), t = dkey().replace(/-/g, '');
+  const st = `${t}T${h}${m}00`, en = `${t}T${h}${String(+m + 15).padStart(2, '0') > '59' ? m : String(+m + 15).padStart(2, '0')}00`;
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('ورد حفظ القرآن') + '&details=' + encodeURIComponent('افتح تطبيق حفظ القرآن: https://drmsakka.github.io/quran-hifz/') + `&dates=${st}/${en}&recur=` + encodeURIComponent('RRULE:FREQ=DAILY');
+}
+function icsFile() {
+  const [h, m] = S.remTime.split(':'), t = dkey().replace(/-/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hifz//ar', 'BEGIN:VEVENT', 'UID:hifz-daily-' + t + '@quran-hifz', 'DTSTAMP:' + t + 'T000000Z', `DTSTART:${t}T${h}${m}00`, 'DURATION:PT15M', 'RRULE:FREQ=DAILY', 'SUMMARY:ورد حفظ القرآن', 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:ورد حفظ القرآن', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  download(new Blob([ics], { type: 'text/calendar' }), 'tadhkir-hifz.ics');
+}
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+
+/* ---------- النسخ الاحتياطي ---------- */
+async function backup() {
+  const data = { app: 'quran-hifz', v: 1, date: new Date().toISOString(), settings: S, mem: Array.from(PR.mem), days: [...PR.days], pages: [...PR.pages.values()], mistakes: (await DB.all('mistakes')) || [], memDay: await DB.get('kv', 'memDay') };
+  download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `hifz-backup-${dkey()}.json`);
+  toast('حُفظت النسخة في مجلد التنزيلات');
+}
+async function restore(file) {
+  try {
+    const d = JSON.parse(await file.text());
+    if (d.app !== 'quran-hifz' || !Array.isArray(d.mem)) throw new Error('bad');
+    Object.assign(S, d.settings || {}); await saveSettings();
+    PR.mem = new Uint8Array(Q.A); PR.mem.set(d.mem.slice(0, Q.A)); await PR.saveMem();
+    PR.days = new Set(d.days || []); await DB.set('kv', 'days', [...PR.days]);
+    await DB.clear('pages'); PR.pages = new Map(); for (const r of d.pages || []) { PR.pages.set(r.p, r); await DB.set('pages', r.p, r); }
+    await DB.clear('mistakes'); for (const m of d.mistakes || []) await DB.add('mistakes', m);
+    await DB.set('kv', 'memDay', d.memDay || null);
+    applyTheme(); buildSettings(); paintBadge(); toast('استُعيد التقدم بنجاح');
+  } catch (e) { toast('الملف غير صالح'); }
+}
+
 /* ---------- البدء ---------- */
 (async () => {
   await DB.open();
@@ -1221,6 +1754,8 @@ async function paintModelLine() {
     $('#loadMsg').textContent = 'تعذّر تحميل بيانات المصحف. اتصل بالإنترنت وأعد فتح التطبيق.'; return;
   }
   fillRange(); buildNav(); buildSettings();
+  await PR.load(); paintBadge();
+  $('#wdDate').textContent = fmtH(dkey());
   await showPage(S.page || 1);
   $('#loading').remove();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

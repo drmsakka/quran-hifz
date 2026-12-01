@@ -1,6 +1,6 @@
 // خدمة العمل دون إنترنت: تخزين ملفات التطبيق والمصحف والخط.
 // الصوت يُخزَّن في IndexedDB، ونموذج التعرف تخزّنه مكتبة transformers.js في ذاكرتها الخاصة (لا نحذفها عند التحديث).
-const VERSION = 'hifz-v2.0.0';
+const VERSION = 'hifz-v3.0.0';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './asr-worker.js',
   './manifest.webmanifest',
   './data/quran.json',
+  './data/tafsir.json',
   './fonts/hafs.ttf',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -56,4 +57,31 @@ self.addEventListener('fetch', (e) => {
       });
     })
   );
+});
+
+// التذكير اليومي: يتحقق المتصفح دورياً، ونذكّر إن لم يُنجز ورد اليوم بعد الوقت المحدد
+function idbGet(store, key) {
+  return new Promise((res) => {
+    const r = indexedDB.open('hifz');
+    r.onsuccess = () => { try { const q = r.result.transaction(store).objectStore(store).get(key); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } };
+    r.onerror = () => res(undefined);
+  });
+}
+async function checkReminder() {
+  const rem = await idbGet('kv', 'remind');
+  if (!rem || !rem.on) return;
+  const now = new Date(), [h, m] = String(rem.time || '20:00').split(':').map(Number);
+  if (now.getHours() * 60 + now.getMinutes() < h * 60 + m) return;
+  const key = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  const days = (await idbGet('kv', 'days')) || [];
+  if (days.includes(key)) return;
+  const last = await idbGet('kv', 'lastNotif');
+  if (last === key) return;
+  await self.registration.showNotification('ورد اليوم', { body: 'لم تُنجز ورد حفظ القرآن اليوم بعد.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'hifz-daily', lang: 'ar', dir: 'rtl' });
+  const r = indexedDB.open('hifz'); r.onsuccess = () => { try { r.result.transaction('kv', 'readwrite').objectStore('kv').put(key, 'lastNotif'); } catch (e) {} };
+}
+self.addEventListener('periodicsync', (e) => { if (e.tag === 'hifz-daily') e.waitUntil(checkReminder()); });
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((cs) => cs.length ? cs[0].focus() : self.clients.openWindow('./')));
 });
