@@ -76,6 +76,37 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mus.fb .qg.n{color:var(--acc2)}
 .mus.fb .qh{border:1.5px solid var(--gold);border-radius:8px;background:var(--goldsoft);height:calc(var(--lh) * .82);margin:calc(var(--lh) * .09) auto}
 .mus.fb .qh .qn{font-family:"Hafs";line-height:1}
+/* إخفاء الصفحة: تبقى أول كلمة من كل سطر وأرقام الآيات، والمس السطر لكشفه */
+.ibtn.on{background:rgba(255,255,255,.2)}
+.mus.hidep .ql:not(.qh):not(.qb):not(.rev){box-shadow:inset 0 -1px 0 var(--line);cursor:pointer}
+.mus.hidep .ql:not(.qh):not(.qb):not(.rev) .qg:not(.f):not(.e){opacity:0}
+.mus.hidep .ql:not(.qh):not(.qb):not(.rev) .qg.e{opacity:.35}
+.mus.hidep .ql:not(.qh):not(.qb):not(.rev) .qg.f{color:var(--acc2)}
+.mus.hidep .ql.rev{animation:revl .25s ease}
+@keyframes revl{from{opacity:.3}to{opacity:1}}
+/* ربط الآيات */
+.lk .prev{color:var(--muted)}
+.lk .ph{display:inline-block;min-width:5em;border-bottom:2px dotted var(--gold);color:var(--gold);font-family:system-ui;font-size:15px;text-align:center}
+.lk .st{color:var(--acc2)}
+/* المتشابهات */
+.simc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.simc .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.simc .lb b{color:var(--ink);font-weight:600}
+.simc .tx{font-family:"Hafs";font-size:20px;line-height:2.05}
+.simc .df{color:#b0560e;background:var(--goldsoft);border-radius:4px;font-weight:700}:root.dark .simc .df{color:#ffb86b}
+.simc .ou{color:var(--muted);opacity:.55}
+.simc.me{border-color:var(--acc2)}
+.simbox{border:1.5px solid var(--gold);border-radius:14px;padding:6px 10px;margin:8px 0;background:var(--goldsoft)}
+.simbox summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.simbox .pair{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}
+/* الأخطاء */
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.wk .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.wk .lb b{color:var(--ink);font-weight:600}
+.wk .cnt{color:#c62828;font-weight:700}:root.dark .wk .cnt{color:#ff8a80}
+.wk .tx{font-family:"Hafs";font-size:21px;line-height:2.1}
+.wk .bad{color:#c62828;background:rgba(198,40,40,.12);border-radius:5px}:root.dark .wk .bad{color:#ff8a80}
+.wk .row{gap:6px;margin-top:4px}.wk .ghost{min-height:42px;padding:0 12px}
 .mus.flow{text-align:justify}
 .mus.flow .ln .in{white-space:normal}
 .mus.flow .ln::after{content:" "}
@@ -237,6 +268,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
       <span class="sname" id="tSurah">…</span>
       <span class="meta" id="tMeta"></span>
     </button>
+    <button class="ibtn" id="hideBtn" aria-label="إخفاء الصفحة للتسميع"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.9M6.3 6.3C3.9 8 2.5 12 2.5 12s3.5 7 9.5 7a9.6 9.6 0 0 0 5.7-1.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
     <button class="ibtn" id="wdBtn" aria-label="ورد اليوم"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg><span class="badge" id="wdBadge" hidden></span></button>
     <button class="ibtn" id="setBtn" aria-label="الإعدادات">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -296,9 +328,11 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
       <button id="aRepeatOne"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>كرّر هذه الآية</button>
       <button id="aHifz"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h7M9 12h5"/></svg>احفظ من هذه الآية</button>
       <button id="aTasmee"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>سمّع من هذه الآية</button>
+      <button id="aLink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>اختبر ربط الآيات من هنا</button>
       <button id="aStart"><svg viewBox="0 0 24 24"><path d="M5 4v16"/><path d="M5 12h14"/><path d="M14 7l5 5-5 5"/></svg>اجعلها بداية المقطع</button>
       <button id="aEnd"><svg viewBox="0 0 24 24"><path d="M19 4v16"/><path d="M19 12H5"/><path d="M10 7l-5 5 5 5"/></svg>اجعلها نهاية المقطع</button>
     </div>
+    <div id="aySim"></div>
     <div id="ayTaf"></div>
   </div>
 </section>
@@ -376,6 +410,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
     <div class="acts">
       <button id="rvTasmee"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>تسميع صوتي للصفحة</button>
       <button id="rvTest"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>اختبار ذاتي للصفحة</button>
+      <button id="rvLink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>اختبار ربط الآيات للصفحة</button>
       <button id="rvOpen"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg>افتح الصفحة في المصحف</button>
     </div>
     <div class="field">أو قيّم قراءتك من حفظك مباشرة</div>
@@ -389,7 +424,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:46px;border-rad
     <button class="ibtn" id="wdClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="info" style="pointer-events:none"><span class="sname">ورد اليوم</span><span class="meta" id="wdDate"></span></div>
   </header>
-  <div class="tabs t3" id="wdTabs"><button data-t="today" class="on">اليوم</button><button data-t="plan">الخطة</button><button data-t="map">الخريطة</button></div>
+  <div class="tabs t4" id="wdTabs"><button data-t="today" class="on">اليوم</button><button data-t="plan">الخطة</button><button data-t="map">الخريطة</button><button data-t="weak">الأخطاء</button></div>
   <div class="body" id="wdBody"></div>
 </section>
 
@@ -496,6 +531,16 @@ const DB = {
   set(store, k, v) { return this.tx(store, 'readwrite', (s) => s.put(v, k)); },
   add(store, v) { return this.tx(store, 'readwrite', (s) => s.add(v)); },
   del(store, k) { return this.tx(store, 'readwrite', (s) => s.delete(k)); },
+  delWhere(store, pred) {
+    return new Promise((res) => {
+      if (!this.db) return res(0);
+      try {
+        const t = this.db.transaction(store, 'readwrite'); let n = 0;
+        t.objectStore(store).openCursor().onsuccess = (e) => { const c = e.target.result; if (!c) return; if (pred(c.value)) { c.delete(); n++; } c.continue(); };
+        t.oncomplete = () => res(n); t.onerror = () => res(n);
+      } catch (e) { res(0); }
+    });
+  },
   all(store) { return this.tx(store, 'readonly', (s) => s.getAll()); },
   count(store) { return this.tx(store, 'readonly', (s) => s.count()); },
   clear(store) { return this.tx(store, 'readwrite', (s) => s.clear()); },
@@ -537,9 +582,9 @@ async function loadData() {
   d.s.forEach((s, i) => { sFirst.push(k); for (let j = 1; j <= s[1]; j++, k++) { ayS[k] = i; ayN[k] = j; } });
   const ssMap = new Map(d.ss.map((p, i) => [p, i]));
   const im = d.im.split('|');
-  Q = { toks, im, N, A, as: d.as, ls: d.ls, ps: d.ps, ss: d.ss, js: d.js, s: d.s, ayS, ayN, sFirst, ssMap };
   // حدود الصفحات من بيانات سطور المصحف المعروض (QCF V1) لتطابق ما يراه المستخدم في كل ميزات التطبيق
-  Q.M = await mres; Q.ps = Q.M.ps;
+  const M = await mres;
+  Q = { toks, im, N, A, as: d.as, ls: d.ls, ps: M.ps, ss: d.ss, js: d.js, s: d.s, ayS, ayN, sFirst, ssMap, M };
   Q.pageOfK = new Uint16Array(A); Q.pA = [];
   { let pi = 0; for (let kk = 0; kk < A; kk++) { while (pi + 1 < 604 && Q.ps[pi + 1] <= Q.as[kk]) pi++; Q.pageOfK[kk] = pi + 1; } }
   { let kk = 0; for (let p = 1; p <= 604; p++) { const a = kk; while (kk < A && Q.pageOfK[kk] === p) kk++; Q.pA.push([a, kk - 1]); } }
@@ -604,11 +649,18 @@ function qcfHTML(p, glyphs) {
       return;
     }
     h += `<div class="ql${x.c ? ' c' : ''}${glyphs ? '' : ' qt'}">`;
-    for (const [k, codes, w0, w1, end] of x.g) {
-      if (glyphs) { for (const ch of codes) h += `<span class="qg" data-k="${k}">${ch}</span>`; }
-      else {
-        for (let i = w0; i >= 0 && i < w1; i++) h += `<span class="qg" data-k="${k}">${esc(Q.toks[i])}</span>`;
-        if (end) h += `<span class="qg n" data-k="${k}">${marker(Q.ayN[k])}</span>`;
+    let first = true;
+    for (const [k, codes, w0, w1, end, ty] of x.g) {
+      if (glyphs) {
+        let i = 0;
+        for (const ch of codes) {
+          const t = ty[i++]; let c = 'qg';
+          if (t === 'w' && first) { c += ' f'; first = false; } else if (t === 'e') c += ' e';
+          h += `<span class="${c}" data-k="${k}">${ch}</span>`;
+        }
+      } else {
+        for (let i = w0; i >= 0 && i < w1; i++) { h += `<span class="qg${first ? ' f' : ''}" data-k="${k}">${esc(Q.toks[i])}</span>`; first = false; }
+        if (end) h += `<span class="qg n e" data-k="${k}">${marker(Q.ayN[k])}</span>`;
       }
     }
     h += '</div>';
@@ -651,6 +703,7 @@ function fitPage() {
   const p = fitPage.p, M = Q.M.p[p - 1];
   const glyphs = !mus.querySelector('.qt');
   mus.classList.add('qcf');
+  mus.classList.toggle('hidep', HIDE.on);
   if (glyphs) mus.style.fontFamily = `"${QF.fam(p)}"`;
   else mus.classList.add('fb');
   // المساحة المتاحة
@@ -684,6 +737,18 @@ function fitPage() {
   }
 }
 
+// إخفاء الصفحة للتسميع من المصحف نفسه
+const HIDE = {
+  on: false,
+  toggle() {
+    if (S.size > 0) return toast('الإخفاء متاح في حجم «المصحف» من الإعدادات');
+    this.on = !this.on; $('#hideBtn').classList.toggle('on', this.on);
+    $('#mus').classList.toggle('hidep', this.on);
+    $$('#mus .ql.rev').forEach((l) => l.classList.remove('rev'));
+    if (this.on) toast('اقرأ من حفظك، والمس السطر لكشفه');
+  }
+};
+$('#hideBtn').onclick = () => HIDE.toggle();
 let showSeq = 0;
 async function showPage(p, dir) {
   p = Math.max(1, Math.min(604, p | 0));
@@ -783,11 +848,16 @@ function openAyah(k) {
   $('#ayTitle').textContent = `${sName(Q.ayS[k]).replace(/[ً-ٟ]/g, '')} — الآية ${ar(Q.ayN[k])}`;
   $('#ayText').textContent = ayText(k) + ' ' + marker(Q.ayN[k]);
   sheet('#aySheet'); $('#aySheet .bd').scrollTop = 0;
+  showSimilar(k);
   showTafsir(k);
 }
-$('#mus').addEventListener('click', (e) => { const t = e.target.closest('[data-k]'); if (t) openAyah(+t.dataset.k); });
+$('#mus').addEventListener('click', (e) => {
+  if (HIDE.on && S.size === 0) { const l = e.target.closest('.ql'); if (l && !l.classList.contains('qh') && !l.classList.contains('qb') && !l.classList.contains('rev')) { l.classList.add('rev'); return; } }
+  const t = e.target.closest('[data-k]'); if (t) openAyah(+t.dataset.k);
+});
 $('#aPlayFrom').onclick = () => { const k = selK; const si = Q.ayS[k]; closeSheet(); P.start(k, Q.sFirst[si] + Q.s[si][1] - 1); };
 $('#aRepeatOne').onclick = () => { S.r1 = S.r2 = selK; if (S.repA < 3) S.repA = 5; saveSettings(); closeSheet(); P.start(selK, selK); };
+$('#aLink').onclick = () => { const k = selK, [, b] = pageRange(pageOfAyah(k)), end = Math.min(Math.max(b, k + 1), Q.sFirst[Q.ayS[k]] + Q.s[Q.ayS[k]][1] - 1); closeSheet(); setTimeout(() => HZ.open(k, Math.max(k, end), { stage: 'link' }), 260); };
 $('#aStart').onclick = () => { S.r1 = selK; if (S.r2 < S.r1 || Q.ayS[S.r2] !== Q.ayS[S.r1]) S.r2 = selK; saveSettings(); openPlayer(); toast('حُدّدت بداية المقطع — اختر نهايته'); };
 $('#aEnd').onclick = () => { S.r2 = selK; if (S.r2 < S.r1) [S.r1, S.r2] = [S.r2, S.r1]; saveSettings(); openPlayer(); };
 
@@ -1075,7 +1145,7 @@ $('#reader').addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 700) { dx > 0 ? next() : prev(); }
 }, { passive: true });
 document.addEventListener('keydown', (e) => { if (openSheet) { if (e.key === 'Escape') closeSheet(); return; } if (e.key === 'ArrowLeft') next(); if (e.key === 'ArrowRight') prev(); if (e.key === ' ') { e.preventDefault(); $('#bPlay').click(); } });
-let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => showPage(S.page), 200); });
+let rT; window.addEventListener('resize', () => { if (!fitPage.p) return; clearTimeout(rT); rT = setTimeout(() => showPage(S.page), 200); });
 let rH = 0;
 if (window.ResizeObserver) new ResizeObserver(() => { const h = $('#reader').clientHeight; if (Q && fitPage.p && Math.abs(h - rH) > 2) { rH = h; clearTimeout(rT); rT = setTimeout(fitPage, 60); } }).observe($('#reader'));
 
@@ -1599,6 +1669,7 @@ const WD = {
     const body = $('#wdBody');
     if (this.tab === 'today') body.innerHTML = await this.todayHTML();
     else if (this.tab === 'plan') body.innerHTML = this.planHTML();
+    else if (this.tab === 'weak') body.innerHTML = await this.weakHTML();
     else body.innerHTML = this.mapHTML();
     if (this.tab === 'plan') this.bindPlan();
   },
@@ -1651,6 +1722,39 @@ const WD = {
       await DB.set('kv', 'memDay', null); this.render(); paintBadge();
     });
   },
+  // نقاط الضعف: الكلمات ومواضع الربط التي تكرر فيها الخطأ
+  async weakList() {
+    const all = (await DB.all('mistakes')) || [], g = new Map();
+    all.forEach((m) => {
+      if (m.k == null || m.k >= Q.A) return;
+      const link = m.type === 'link', n = ayEnd(m.k) - Q.as[m.k] + 1;
+      if (!link && !(m.w >= 0 && m.w < n)) return;
+      const key = m.k + ':' + (link ? 'L' : m.w);
+      const r = g.get(key) || { k: m.k, w: link ? 0 : m.w, link, n: 0, t: 0 };
+      r.n++; r.t = Math.max(r.t, m.t || 0); g.set(key, r);
+    });
+    return [...g.values()].sort((a, b) => b.n - a.n || b.t - a.t);
+  },
+  async weakHTML() {
+    const L = await this.weakList();
+    if (!L.length) return '<p class="hint" style="text-align:center;margin-top:30px">لا توجد أخطاء مسجّلة بعد.<br>تُجمع هنا تلقائياً من التسميع الصوتي والاختبار الذاتي واختبار ربط الآيات.</p>';
+    const ago = (t) => { const d = dayDiff(dkey(new Date(t)), dkey()); return d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : `قبل ${ar(d)} يوم`; };
+    let h = `<p class="hint">الأكثر تكراراً أولاً. استمع للصواب، واختبر نفسك، واضغط «أتقنتها» حين تثبت.</p><button class="ghost" id="wkBring" style="width:100%">قدّم صفحاتها إلى مراجعة اليوم</button>`;
+    L.slice(0, 60).forEach((r) => {
+      const t = ayWords(r.k);
+      let tx;
+      if (r.link) {
+        const p = ayWords(r.k - 1);
+        tx = `<span style="color:var(--muted)">… ${p.slice(-3).map(esc).join(' ')} ${marker(Q.ayN[r.k - 1])}</span> <span class="bad">${esc(t[0])}</span> ${t.slice(1, 4).map(esc).join(' ')} …`;
+      } else {
+        const a = Math.max(0, r.w - 4), b = Math.min(t.length, r.w + 5);
+        tx = (a > 0 ? '… ' : '') + t.slice(a, b).map((x, i) => a + i === r.w ? `<span class="bad">${esc(x)}</span>` : esc(x)).join(' ') + (b < t.length ? ' …' : ' ' + marker(Q.ayN[r.k]));
+      }
+      h += `<div class="wk"><div class="lb"><b>${esc(plainName(Q.ayS[r.k]))} ${ar(Q.ayN[r.k])}${r.link ? ' · ربط' : ''}</b><span><span class="cnt">×${ar(r.n)}</span> · ${ago(r.t)} · ص ${ar(pageOfAyah(r.k))}</span></div><div class="tx">${tx}</div>
+        <div class="row"><button class="ghost" data-wkp="${r.k}">استمع</button><button class="ghost" data-wkt="${r.k}" data-l="${r.link ? 1 : 0}">اختبر</button><button class="ghost" data-wkd="${r.k}:${r.link ? 'L' : r.w}">أتقنتها</button></div></div>`;
+    });
+    return h;
+  },
   editMap: false,
   mapHTML() {
     const t = dkey();
@@ -1676,6 +1780,19 @@ const WD = {
 $('#wdTabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { WD.tab = b.dataset.t; WD.render(); $('#wdBody').scrollTop = 0; } };
 $('#wdClose').onclick = () => OV.close('#wd');
 $('#wdBody').addEventListener('click', async (e) => {
+  const wp = e.target.closest('[data-wkp]'), wt = e.target.closest('[data-wkt]'), wd = e.target.closest('[data-wkd]');
+  if (wp) { const k = +wp.dataset.wkp; P.start(k, k, { repA: 1, repR: 1, pause: 0, noBasm: true }); return; }
+  if (wt) { const k = +wt.dataset.wkt; P.stop(); HZ.open(wt.dataset.l === '1' ? k : k, k, { stage: wt.dataset.l === '1' ? 'link' : 'test' }); return; }
+  if (wd) {
+    const [k, w] = wd.dataset.wkd.split(':'), kk = +k;
+    await DB.delWhere('mistakes', (m) => m.k === kk && (w === 'L' ? m.type === 'link' : m.type !== 'link' && m.w === +w));
+    toast('أُزيلت من قائمة الأخطاء'); WD.render(); return;
+  }
+  if (e.target.closest('#wkBring')) {
+    const L = await WD.weakList(), t = dkey(), ps = new Set(L.map((r) => Q.pageOfK[r.k])); let n = 0;
+    for (const p of ps) { const r = PR.pages.get(p); if (r && r.due > t && r.lastDate !== t) { r.due = t; await DB.set('pages', p, r); n++; } }
+    paintBadge(); toast(n ? `أُضيفت ${ar(n)} صفحة إلى مراجعة اليوم` : 'صفحاتها مستحقة اليوم أصلاً، أو لم تُسجَّل محفوظة بعد'); return;
+  }
   const rv = e.target.closest('[data-rv]'), hz = e.target.closest('[data-hz]'), mc = e.target.closest('.mc'), me = e.target.closest('#mapEdit');
   if (rv) RV.open(+rv.dataset.rv);
   else if (hz) { const [a, b] = hz.dataset.hz.split(',').map(Number); HZ.open(a, b, { fromPlan: true }); }
@@ -1708,6 +1825,7 @@ const RV = {
 };
 $('#rvTasmee').onclick = () => { const [a, b] = pageRange(RV.p); closeSheet(); setTimeout(() => TS.open(a, b), 260); };
 $('#rvTest').onclick = () => { const [a, b] = pageRange(RV.p); closeSheet(); setTimeout(() => HZ.open(a, b, { stage: 'test' }), 260); };
+$('#rvLink').onclick = () => { const [a, b] = pageRange(RV.p); closeSheet(); setTimeout(() => HZ.open(a, b, { stage: 'link' }), 260); };
 $('#rvOpen').onclick = () => { closeSheet(); OV.close('#wd'); showPage(RV.p); };
 $('#rvGrades').onclick = async (e) => { const b = e.target.closest('[data-g]'); if (!b) return; await PR.grade(RV.p, +b.dataset.g); closeSheet(); toast('سُجّلت المراجعة'); if ($('#wd').classList.contains('on')) WD.render(); };
 
@@ -1724,10 +1842,11 @@ const HZ = {
   k1: 0, k2: 0, stage: 'listen', level: 1, reads: 0, opts: {}, test: null,
   open(k1, k2, opts = {}) {
     Object.assign(this, { k1, k2, opts, stage: opts.stage || 'listen', reads: 0, test: null });
-    $('#hzTitle').textContent = opts.stage === 'test' ? 'اختبار ذاتي' : 'حفظ';
+    $('#hzTitle').textContent = opts.stage === 'test' ? 'اختبار ذاتي' : opts.stage === 'link' ? 'ربط الآيات' : 'حفظ';
     $('#hzMeta').textContent = ayLabel(k1, k2);
-    $('#hzTabs').hidden = opts.stage === 'test' && !opts.fromPlan && !opts.fromHz;
+    $('#hzTabs').hidden = (opts.stage === 'test' || opts.stage === 'link') && !opts.fromPlan && !opts.fromHz;
     if (this.stage === 'test') this.startTest();
+    if (this.stage === 'link' && !this.startLink()) { toast('لا توجد آية سابقة في السورة لربطها'); return; }
     this.render();
     if (!$('#hz').classList.contains('on')) OV.open('#hz', () => { P.stop(); });
   },
@@ -1744,22 +1863,24 @@ const HZ = {
     }).join(' ') + ` <span class="n">${marker(Q.ayN[k])}</span>`;
   },
   render() {
-    $$('#hzTabs button').forEach((b) => b.classList.toggle('on', b.dataset.s === this.stage || (this.stage === 'test' && b.dataset.s === 'recite')));
+    $$('#hzTabs button').forEach((b) => b.classList.toggle('on', b.dataset.s === this.stage || ((this.stage === 'test' || this.stage === 'link') && b.dataset.s === 'recite')));
     const body = $('#hzBody'), ctl = $('#hzCtl');
     if (this.stage === 'test') return this.renderTest();
+    if (this.stage === 'link') return this.renderLink();
     const mode = this.stage === 'hide' ? ['half', 'first', 'hidden'][this.level] : 'full';
     let h = '';
     if (this.stage === 'listen') h += '<p class="tip">استمع للمقطع بتركيز مع النظر في الآيات، ثلاث مرات على الأقل.</p>';
     if (this.stage === 'read') h += '<p class="tip">اقرأ المقطع من المصحف بصوت مسموع مرات متتالية حتى يسهل عليك.</p>';
     if (this.stage === 'hide') h += '<p class="tip">اقرأ من حفظك. اضغط أي كلمة مخفية لتظهر لحظات.</p>';
     if (this.stage === 'recite') h += '<p class="tip">اختبر حفظك: تسميعاً صوتياً يصحّحه التطبيق، أو اختباراً ذاتياً تقيّم فيه نفسك.</p>';
+    if (this.stage === 'listen' || this.stage === 'read') h += simBoxHTML(this.ks());
     h += `<div class="hzt mus2">${this.ks().map((k) => `<span class="ay" data-k="${k}">${this.wordsHTML(k, mode)}</span>`).join(' ')}</div>`;
     body.innerHTML = h;
     let c = '';
     if (this.stage === 'listen') c = `<div class="tsbtns2"><button class="pri" id="hzPlay">${P.on ? 'إيقاف' : 'استمع للمقطع'}</button><button id="hzRep">إعدادات التكرار</button></div>`;
     if (this.stage === 'read') c = `<div class="tsbtns2"><button class="pri" id="hzRead">قرأته (${ar(this.reads)})</button><button id="hzNext">التالي: الإخفاء</button></div>`;
     if (this.stage === 'hide') c = `<div class="seg" id="hzLvl" style="justify-content:center;margin-bottom:8px">${['نصف الكلمات', 'أول حرف', 'إخفاء كامل'].map((t, i) => `<button data-v="${i}" class="${this.level === i ? 'on' : ''}">${t}</button>`).join('')}</div><div class="tsbtns2"><button id="hzLvlDown">أسهل</button><button class="pri" id="hzLvlUp">${this.level < 2 ? 'أصعب' : 'إلى التسميع'}</button></div>`;
-    if (this.stage === 'recite') c = `<div class="tsbtns2"><button class="pri" id="hzTs">تسميع صوتي</button><button class="pri" id="hzTest">اختبار ذاتي</button></div><button class="ghost" id="hzMark" style="width:100%;margin-top:8px">${this.ks().every((k) => PR.mem[k]) ? '✓ مسجّل كمحفوظ' : 'سجّل المقطع كمحفوظ'}</button>`;
+    if (this.stage === 'recite') c = `<div class="tsbtns2"><button class="pri" id="hzTs">تسميع صوتي</button><button class="pri" id="hzTest">اختبار ذاتي</button></div><button class="ghost" id="hzLink" style="width:100%;margin-top:8px">اختبار ربط الآيات</button><button class="ghost" id="hzMark" style="width:100%;margin-top:8px">${this.ks().every((k) => PR.mem[k]) ? '✓ مسجّل كمحفوظ' : 'سجّل المقطع كمحفوظ'}</button>`;
     ctl.innerHTML = c;
     this.bindCtl();
   },
@@ -1774,7 +1895,56 @@ const HZ = {
     const lv = $('#hzLvl'); if (lv) lv.onclick = (e) => { const b = e.target.closest('button'); if (b) { this.level = +b.dataset.v; this.render(); } };
     on('#hzTs', () => { TS.open(this.k1, this.k2); });
     on('#hzTest', () => { this.opts.fromHz = true; this.stage = 'test'; this.startTest(); this.render(); });
+    on('#hzLink', () => { this.opts.fromHz = true; if (!this.startLink()) return toast('لا توجد آية سابقة في السورة لربطها'); this.stage = 'link'; this.render(); });
     on('#hzMark', async () => { await PR.markMem(this.ks()); toast('سُجّل المقطع محفوظاً، وأُضيف إلى المراجعة'); this.render(); paintBadge(); });
+  },
+  // ربط الآيات: تظهر نهاية الآية السابقة، والمطلوب أن تبدأ التي بعدها من حفظك
+  startLink() {
+    const items = [];
+    for (let k = this.k1; k <= this.k2; k++) if (k > 0 && Q.ayS[k - 1] === Q.ayS[k] && Q.ayN[k] > 1) items.push(k);
+    if (!items.length) return false;
+    this.link = { items, i: 0, shown: false, res: new Map() };
+    return true;
+  },
+  renderLink() {
+    const L = this.link, body = $('#hzBody'), ctl = $('#hzCtl');
+    const tail = (k, n) => { const t = Q.toks.slice(Q.as[k], ayEnd(k) + 1); return (t.length > n ? '… ' : '') + t.slice(-n).map(esc).join(' ') + ' ' + marker(Q.ayN[k]); };
+    const head = (k, n) => { const t = Q.toks.slice(Q.as[k], ayEnd(k) + 1); return t.slice(0, n).map(esc).join(' ') + (t.length > n ? ' …' : ' ' + marker(Q.ayN[k])); };
+    let h = '<p class="tip">تظهر نهاية الآية، فاقرأ بداية الآية التي بعدها من حفظك، ثم اكشفها وقيّم نفسك.</p>';
+    L.items.forEach((k, i) => {
+      if (i > L.i) return;
+      const r = L.res.get(k);
+      if (r) {
+        const lab = r === 3 ? '<span class="okc">✓ متقن</span>' : r === 2 ? '<span class="midc">~ متردد</span>' : '<span class="errc">✗ خطأ</span>';
+        h += `<div class="card lk"><div class="lb"><b>${ar(Q.ayN[k - 1])} ← ${ar(Q.ayN[k])}</b>${lab}</div><div class="tx"><span class="prev">${tail(k - 1, 3)}</span> <span class="st">${head(k, 4)}</span></div></div>`;
+      } else {
+        h += `<div class="card cur lk"><div class="lb"><b>${esc(plainName(Q.ayS[k]))} ${ar(Q.ayN[k - 1])} ← ${ar(Q.ayN[k])}</b><span>ماذا بعدها؟</span></div><div class="tx"><span class="prev">${tail(k - 1, 5)}</span> ${L.shown ? `<span class="st">${head(k, 6)}</span>` : '<span class="ph">؟</span>'}</div></div>`;
+      }
+    });
+    if (L.i >= L.items.length) {
+      let ok = 0, mid = 0, bad = 0; L.res.forEach((g) => { if (g === 3) ok++; else if (g === 2) mid++; else bad++; });
+      h += `<div class="dlbox"><b>انتهى اختبار الربط</b><div class="sum"><div><b>${ar(ok)}</b>متقن</div><div><b>${ar(mid)}</b>متردد</div><div><b>${ar(bad)}</b>خطأ</div></div><span class="hint">${bad || mid ? 'المواضع التي تعثّرت فيها سُجّلت في «الأخطاء» وفي جدول المراجعة.' : 'أحسنت، الربط متقن.'}</span></div>`;
+    }
+    body.innerHTML = h;
+    const cur = body.querySelector('.card.cur'); if (cur) cur.scrollIntoView({ block: 'center' });
+    let c = '';
+    if (L.i < L.items.length) c = L.shown ? '<div class="tsbtns"><button data-g="3" class="gok">متقن</button><button data-g="2" class="gmid">متردد</button><button data-g="1" class="gbad">لم أتذكر</button></div>'
+      : '<div class="tsbtns2"><button id="lkPlay">استمع للآية</button><button class="pri" id="lkReveal">اكشف البداية</button></div>';
+    else c = `<div class="tsbtns2"><button id="lkAgain">أعد الاختبار</button><button class="pri" id="lkDone">تم</button></div>`;
+    ctl.innerHTML = c;
+    const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
+    on('#lkReveal', () => { L.shown = true; this.renderLink(); });
+    on('#lkPlay', () => { const k = L.items[L.i]; L.shown = true; this.renderLink(); P.start(k, k, { repA: 1, repR: 1, pause: 0, noBasm: true }); });
+    on('#lkAgain', () => { this.startLink(); this.renderLink(); });
+    on('#lkDone', () => { if (this.opts.fromHz) { this.stage = 'recite'; this.render(); } else OV.close('#hz'); });
+    ctl.querySelectorAll('[data-g]').forEach((b) => b.onclick = async () => {
+      const g = +b.dataset.g, k = L.items[L.i];
+      P.stop(); L.res.set(k, g);
+      if (g < 3) DB.add('mistakes', { k, w: 0, type: 'link', t: Date.now() });
+      L.i++; L.shown = false;
+      if (L.i >= L.items.length) { await PR.applyAyahGrades(new Map(L.res)); paintBadge(); }
+      this.renderLink();
+    });
   },
   // الاختبار الذاتي
   startTest() { this.test = { i: 0, shown: false, res: new Map(), marking: false, bad: new Set() }; },
@@ -1853,6 +2023,53 @@ async function showTafsir(k) {
   box.innerHTML = h;
 }
 
+/* ---------- المتشابهات ---------- */
+// محسوبة مسبقاً من نص المجمع نفسه (tools/build_similar.py): مقطع مشترك متصل أو مفردات مشتركة بترتيب مختلف
+let SIM = null, simLoading = null;
+function loadSimilar() {
+  if (SIM) return Promise.resolve(SIM);
+  if (!simLoading) simLoading = fetch('data/similar.json').then((r) => r.json()).then((d) => (SIM = d)).catch(() => { simLoading = null; return null; });
+  return simLoading;
+}
+const nrm = (t) => t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
+const ayWords = (k) => Q.toks.slice(Q.as[k], ayEnd(k) + 1);
+// الكلمات المشتركة بين آيتين بالترتيب (أطول تتابع مشترك) — غير المشترك يُلوَّن
+function lcsMask(a, b) {
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = a[i] && a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const ma = new Array(n).fill(false), mb = new Array(m).fill(false);
+  let i = 0, j = 0;
+  while (i < n && j < m) { if (a[i] && a[i] === b[j]) { ma[i] = mb[j] = true; i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
+  return [ma, mb];
+}
+// موضع التشابه: أكثف تتابع للكلمات المشتركة (فجوات لا تزيد على ٤ كلمات)
+function simSpan(m) {
+  let best = [0, -1, 0], st = -1, last = -9, cnt = 0;
+  m.forEach((v, i) => { if (!v) return; if (i - last > 5) { st = i; cnt = 0; } cnt++; last = i; if (cnt > best[2]) best = [st, i, cnt]; });
+  return best;
+}
+function simCard(k, other, me) {
+  const a = ayWords(k), b = ayWords(other), [ma, mb] = lcsMask(a.map(nrm), b.map(nrm));
+  const w = me ? a : b, m = me ? ma : mb, x = me ? k : other, [s0, s1] = simSpan(m);
+  const word = (t, i) => i < s0 || i > s1 ? `<span class="ou">${esc(t)}</span>` : m[i] ? esc(t) : `<span class="df">${esc(t)}</span>`;
+  return `<div class="simc${me ? ' me' : ''}"><div class="lb"><b>${esc(plainName(Q.ayS[x]))} ${ar(Q.ayN[x])}</b><span>ص ${ar(pageOfAyah(x))}${me ? '' : ` · <button class="ghost" data-simgo="${x}" style="min-height:36px;padding:0 10px">افتح</button>`}</span></div><div class="tx">${w.map(word).join(' ')} ${marker(Q.ayN[x])}</div></div>`;
+}
+async function showSimilar(k) {
+  const box = $('#aySim'); box.innerHTML = '';
+  const d = await loadSimilar(); if (!d || selK !== k) return;
+  const list = d[k] || []; if (!list.length) return;
+  box.innerHTML = `<h3 class="tafh">متشابهات هذه الآية <small>${ar(list.length)} · المختلف في موضع التشابه ملوّن</small></h3>` + list.slice(0, 6).map(([o]) => simCard(k, o, false)).join('');
+}
+$('#aySim').addEventListener('click', (e) => { const b = e.target.closest('[data-simgo]'); if (!b) return; const o = +b.dataset.simgo; closeSheet(); selK = o; showPage(pageOfAyah(o)); });
+function simBoxHTML(ks) {
+  if (!SIM) { loadSimilar(); return ''; }
+  const set = new Set(ks), pairs = [];
+  ks.forEach((k) => (SIM[k] || []).filter(([o]) => !set.has(o)).slice(0, 2).forEach(([o]) => pairs.push([k, o])));
+  if (!pairs.length) return '';
+  return `<details class="simbox"><summary>⚠ انتبه للمتشابهات (${ar(pairs.length)})</summary><p class="hint" style="margin:0">آيات في هذا المقطع تشبه آيات في مواضع أخرى. موضع التشابه بالأسود، والمختلف فيه ملوّن.</p>${pairs.slice(0, 8).map(([k, o]) => `<div class="pair">${simCard(k, o, true)}${simCard(k, o, false)}</div>`).join('')}</details>`;
+}
+$('#hzBody').addEventListener('click', (e) => { const b = e.target.closest('[data-simgo]'); if (!b) return; const o = +b.dataset.simgo; OV.close('#hz'); selK = o; showPage(pageOfAyah(o)); });
+
 /* ---------- التذكير اليومي ---------- */
 async function enableNotif() {
   if (!('Notification' in window)) return toast('هذا المتصفح لا يدعم الإشعارات');
@@ -1911,6 +2128,7 @@ async function restore(file) {
   $('#wdDate').textContent = fmtH(dkey());
   await showPage(S.page || 1);
   $('#loading').remove();
+  setTimeout(loadSimilar, 2500);
   if ('serviceWorker' in navigator) {
     // عند وصول نسخة جديدة من التطبيق تُعاد تحميل الصفحة تلقائياً مرة واحدة
     const hadCtl = !!navigator.serviceWorker.controller; let reloaded = false;

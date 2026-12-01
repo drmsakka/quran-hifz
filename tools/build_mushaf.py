@@ -91,9 +91,10 @@ for p in range(1, 605):
             if groups and groups[-1][0] == kk:
                 grp = groups[-1]
             else:
-                grp = [kk, '', -1, -1, 0]
+                grp = [kk, '', -1, -1, 0, '']
                 groups.append(grp)
             grp[1] += chr(code)
+            grp[5] += {'word': 'w', 'end': 'e', 'pause': 'p', 'hizb': 'h', 'sajdah': 's'}[ty]   # نوع كل رمز: كلمة/نهاية آية/وقف/حزب/سجدة
             if w >= 0:
                 if grp[2] < 0:
                     grp[2] = w
@@ -136,7 +137,7 @@ json.dump(data, open(os.path.join(ROOT, 'data/mushaf.json'), 'w', encoding='utf-
 # الخطوط: إعادة تغليف TTF إلى woff2 دون أي تعديل على الحروف
 os.makedirs(os.path.join(ROOT, 'fonts/qcf'), exist_ok=True)
 man = {}
-for p in list(range(1, 605)) + ['BSML']:
+for p in ([] if os.environ.get('NOFONTS') else list(range(1, 605)) + ['BSML']):
     src = 'QCF_P%03d.TTF' % p if p != 'BSML' else 'QCF_BSML.TTF'
     dst = 'p%03d.woff2' % p if p != 'BSML' else 'bsml.woff2'
     f = TTFont(os.path.join(SRC, 'res/fonts', src))
@@ -146,4 +147,3 @@ for p in list(range(1, 605)) + ['BSML']:
     open(os.path.join(ROOT, 'fonts/qcf', dst), 'wb').write(b.getvalue())
     man[dst] = len(b.getvalue())
 print('pages', len(out_pages), 'fonts bytes', sum(man.values()))
-json.dump({'total': sum(man.values())}, open(os.path.join(ROOT, 'fonts/qcf/size.json'), 'w'))

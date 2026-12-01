@@ -1,6 +1,6 @@
 // خدمة العمل دون إنترنت: تخزين ملفات التطبيق والمصحف والخط.
 // الصوت يُخزَّن في IndexedDB، ونموذج التعرف تخزّنه مكتبة transformers.js في ذاكرتها الخاصة (لا نحذفها عند التحديث).
-const VERSION = 'hifz-v3.1.2';
+const VERSION = 'hifz-v3.2.0';
 const QF_CACHE = 'hifz-qcf'; // خطوط صفحات المصحف: تبقى عبر التحديثات
 const ASSETS = [
   './',
@@ -10,6 +10,7 @@ const ASSETS = [
   './manifest.webmanifest',
   './data/quran.json',
   './data/mushaf.json',
+  './data/similar.json',
   './fonts/qcf/bsml.woff2',
   './data/tafsir.json',
   './fonts/hafs.ttf',
