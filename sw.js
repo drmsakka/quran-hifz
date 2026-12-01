@@ -1,6 +1,6 @@
 // خدمة العمل دون إنترنت: تخزين ملفات التطبيق والمصحف والخط.
 // الصوت يُخزَّن في IndexedDB، ونموذج التعرف تخزّنه مكتبة transformers.js في ذاكرتها الخاصة (لا نحذفها عند التحديث).
-const VERSION = 'hifz-v3.2.0';
+const VERSION = 'hifz-v3.3.0';
 const QF_CACHE = 'hifz-qcf'; // خطوط صفحات المصحف: تبقى عبر التحديثات
 const ASSETS = [
   './',
@@ -32,6 +32,16 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// عزل المصدر (COOP/COEP) ليتمكن نموذج التعرف من استخدام عدة خيوط على المعالج.
+// GitHub Pages لا يسمح بضبط الترويسات، فتضيفها خدمة العمل لملفات التطبيق نفسه.
+function isolate(res) {
+  if (!res || res.type === 'opaque' || res.status === 0) return res;
+  const h = new Headers(res.headers);
+  h.set('Cross-Origin-Opener-Policy', 'same-origin');
+  h.set('Cross-Origin-Embedder-Policy', 'credentialless');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -50,8 +60,16 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      caches.match('./index.html').then((r) => r || fetch(req))
+      caches.match('./index.html').then((r) => r || fetch(req)).then(isolate)
     );
+    return;
+  }
+  // سكربتات العمّال (عامل التعرف وخيوط onnxruntime) تحتاج الترويسات نفسها
+  if (req.destination === 'worker' || req.destination === 'sharedworker' || /\/vendor\/ort\/.*\.mjs$|asr-worker\.js$/.test(url.pathname)) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    })).then(isolate));
     return;
   }
   e.respondWith(

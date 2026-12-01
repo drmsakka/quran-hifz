@@ -1151,36 +1151,70 @@ if (window.ResizeObserver) new ResizeObserver(() => { const h = $('#reader').cli
 
 /* ---------- التسميع الصوتي ---------- */
 const MODELS = {
-  base: { id: 'YunusZJ/whisper-base-ar-quran-ONNX', dtype: { encoder_model: 'q8', decoder_model_merged: 'q4' }, mb: 165, name: 'الدقيق' },
+  base: { id: 'YunusZJ/whisper-base-ar-quran-ONNX', dtype: { encoder_model: 'q8', decoder_model_merged: 'q4' }, gpu: { encoder_model: 'fp32', decoder_model_merged: 'q4' }, mb: 165, gpuMb: 82, name: 'الدقيق' },
   tiny: { id: 'Sharjeelbaig/whisper-tiny-ar-quran-onnx', dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' }, mb: 45, name: 'الخفيف' }
 };
 const ASR = {
-  worker: null, state: 'none', model: null, cb: new Map(), id: 0, onProg: null,
-  load(key) {
-    if (this.state === 'ready' && this.model === key) return Promise.resolve();
-    if (this.loading && this.model === key) return this.loading;
+  worker: null, state: 'none', model: null, dev: 'wasm', threads: 1, cb: new Map(), id: 0, onProg: null, times: [],
+  // أين يعمل النموذج: معالج الرسوميات (WebGPU) للنموذج الدقيق إن توفّر ونجح اختباره، وإلا المعالج
+  async plan(key) {
+    let dev = 'wasm';
+    if (MODELS[key].gpu && navigator.gpu && (await DB.get('kv', 'asrGpu')) !== 'bad') {
+      try { if (await navigator.gpu.requestAdapter()) dev = 'webgpu'; } catch (e) {}
+    }
+    return { key, dev, rk: dev === 'webgpu' ? key + '@gpu' : key };
+  },
+  avg() { const t = this.times.slice(-8); return t.length ? t.reduce((a, b) => a + b, 0) / t.length : 0; },
+  load(pl) {
+    const tag = pl.rk;
+    if (this.state === 'ready' && this.tag === tag) return Promise.resolve();
+    if (this.loading && this.tag === tag) return this.loading;
     if (this.worker) this.worker.terminate();
-    this.model = key; this.state = 'loading';
+    this.tag = tag; this.model = pl.key; this.dev = pl.dev; this.state = 'loading'; this.times = [];
     this.loading = new Promise((res, rej) => {
       let w;
       try { w = this.worker = new Worker('asr-worker.js', { type: 'module' }); } catch (e) { this.state = 'error'; this.loading = null; return rej(e); }
       w.onmessage = (e) => {
         const m = e.data;
         if (m.type === 'progress') { if (this.onProg) this.onProg(m.loaded, m.total); }
-        else if (m.type === 'ready') { this.state = 'ready'; this.loading = null; DB.set('kv', 'asrReady', key); res(); }
-        else if (m.type === 'result') { const f = this.cb.get(m.id); if (f) { this.cb.delete(m.id); f(m.text); } }
+        else if (m.type === 'ready') { this.state = 'ready'; this.loading = null; this.threads = m.threads || 1; DB.set('kv', 'asrReady', tag); res(); }
+        else if (m.type === 'result') { if (m.ms) this.times.push(m.ms); const f = this.cb.get(m.id); if (f) { this.cb.delete(m.id); f(m.text); } }
         else if (m.type === 'error') {
           if (m.stage === 'load') { this.state = 'error'; this.loading = null; rej(new Error(m.msg)); }
           else { const f = this.cb.get(m.id); if (f) { this.cb.delete(m.id); f(null); } }
         }
       };
       w.onerror = (e) => { this.state = 'error'; this.loading = null; rej(new Error(e.message || 'worker error')); };
-      w.postMessage({ type: 'load', model: MODELS[key].id, dtype: MODELS[key].dtype });
+      const M = MODELS[pl.key];
+      w.postMessage({ type: 'load', model: M.id, dtype: pl.dev === 'webgpu' ? M.gpu : M.dtype, device: pl.dev });
     });
     return this.loading;
   },
   run(audio) {
-    return new Promise((res) => { const id = ++this.id; this.cb.set(id, res); this.worker.postMessage({ type: 'run', id, audio }, [audio.buffer]); });
+    // حدّ لعدد الرموز بحسب طول المقطع حتى لا يدور النموذج في تكرار لا ينتهي
+    const maxTok = Math.min(224, Math.ceil(audio.length / 16000 * 9) + 12);
+    return new Promise((res) => { const id = ++this.id; this.cb.set(id, res); this.worker.postMessage({ type: 'run', id, audio, maxTok }, [audio.buffer]); });
+  },
+  // اختبار معالج الرسوميات مرة واحدة على تلاوة المنشاوي لـ«الحمد لله رب العالمين»: إن أخطأ أو أبطأ نعود إلى المعالج
+  async gpuCheck() {
+    if (this.dev !== 'webgpu' || (await DB.get('kv', 'asrGpu')) === 'ok') return true;
+    let a;
+    try {
+      const file = fname(0, 2);
+      const b = (await DB.get('audio', file)) || (navigator.onLine !== false ? await fetchAudio(file) : null);
+      if (!b) return true; // لا يمكن الاختبار الآن؛ نعيد المحاولة لاحقاً
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const buf = await ac.decodeAudioData(await b.arrayBuffer()); ac.close();
+      const oc = new OfflineAudioContext(1, Math.ceil(buf.duration * 16000), 16000);
+      const src = oc.createBufferSource(); src.buffer = buf; src.connect(oc.destination); src.start();
+      a = (await oc.startRendering()).getChannelData(0).slice();
+    } catch (e) { return true; }
+    const n0 = this.times.length, text = await this.run(a);
+    const ms = this.times[n0] || 0; this.times = [];
+    const ev = text ? Align.evaluate(Align.words(text), expW(1), []) : null;
+    const good = !!ev && ev.okE >= expW(1).length - 1 && ms < 5000;
+    DB.set('kv', 'asrGpu', good ? 'ok' : 'bad');
+    return good;
   }
 };
 
@@ -1265,18 +1299,19 @@ const TS = {
     $('#tsTitle').textContent = 'التسميع';
     $('#tsMeta').textContent = `${plainName(Q.ayS[this.k1])} ${ar(Q.ayN[this.k1])} – ${Q.ayS[this.k2] !== Q.ayS[this.k1] ? plainName(Q.ayS[this.k2]) + ' ' : ''}${ar(Q.ayN[this.k2])}`;
     $('#tsCtl').hidden = true;
-    const cached = (await DB.get('kv', 'asrReady')) === S.asr;
-    if (ASR.state === 'ready' && ASR.model === S.asr) return this.startMic();
-    if (!cached) return this.showDownload();
-    this.loadModel();
-  },
-  showDownload() {
+    const pl = this.pl = await ASR.plan(S.asr);
+    if (ASR.state === 'ready' && ASR.tag === pl.rk) return this.startMic();
+    const ready = await DB.get('kv', 'asrReady');
+    if (ready === pl.rk) return this.loadModel();
     const M = MODELS[S.asr];
-    $('#tsBody').innerHTML = `<div class="dlbox"><b>نموذج التعرف على الصوت</b><br>يُحمَّل مرة واحدة فقط (نحو ${ar(M.mb)} م.ب) ثم يعمل التسميع دون إنترنت.<br><span class="hint">يُفضَّل الاتصال بشبكة Wi-Fi.</span><button class="big" id="tsDl">تحميل النموذج الآن</button></div>`;
+    this.showDownload(pl.dev !== 'webgpu' ? M.mb : String(ready).split('@')[0] === pl.key ? M.gpuMb : M.mb + M.gpuMb, pl.dev === 'webgpu' && !!ready);
+  },
+  showDownload(mb, upgrade) {
+    $('#tsBody').innerHTML = `<div class="dlbox"><b>${upgrade ? 'تسريع التسميع على معالج الرسوميات' : 'نموذج التعرف على الصوت'}</b><br>${upgrade ? `يحتاج جهازك ملفاً إضافياً (نحو ${ar(mb)} م.ب) يُحمَّل مرة واحدة ليصبح التحليل أسرع بكثير.` : `يُحمَّل مرة واحدة فقط (نحو ${ar(mb || MODELS[S.asr].mb)} م.ب) ثم يعمل التسميع دون إنترنت.`}<br><span class="hint">يُفضَّل الاتصال بشبكة Wi-Fi.</span><button class="big" id="tsDl">تحميل النموذج الآن</button></div>`;
     $('#tsDl').onclick = () => this.loadModel();
   },
   async loadModel() {
-    const M = MODELS[S.asr];
+    const M = MODELS[S.asr], pl = this.pl || await ASR.plan(S.asr);
     $('#tsBody').innerHTML = `<div class="dlbox"><b>جارٍ تجهيز نموذج التعرف (${M.name})…</b><div class="prog on"><i id="tsDlBar"></i></div><span class="hint" id="tsDlTx">لحظات…</span></div>`;
     ASR.onProg = (l, t) => {
       const bar = $('#tsDlBar'); if (!bar) return;
@@ -1285,8 +1320,18 @@ const TS = {
     };
     try {
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-      await ASR.load(S.asr);
+      try { await ASR.load(pl); }
+      catch (e) {
+        // تعذّر معالج الرسوميات: نعود إلى المعالج تلقائياً
+        if (pl.dev !== 'webgpu') throw e;
+        DB.set('kv', 'asrGpu', 'bad'); this.pl = await ASR.plan(S.asr); return this.loadModel();
+      }
       if (!this.on) return;
+      if (pl.dev === 'webgpu') {
+        const tx = $('#tsDlTx'); if (tx) tx.textContent = 'أختبر سرعة الجهاز…';
+        if (!(await ASR.gpuCheck())) { this.pl = await ASR.plan(S.asr); return this.loadModel(); }
+        if (!this.on) return;
+      }
       const t = $('#tsDlTx'); if (t) t.textContent = 'جاهز';
       this.startMic();
     } catch (e) {
@@ -1315,7 +1360,11 @@ const TS = {
   async pump() {
     if (this.busy || !this.queue.length) return;
     this.busy = true; this.status();
-    const a = this.queue.shift();
+    // المقاطع التي تراكمت أثناء التحليل تُدمج في مقطع واحد (حتى ٢٨ ث) بدل تحليلها واحداً واحداً
+    let a = this.queue.shift();
+    while (this.queue.length && a.length + this.queue[0].length <= 28 * 16000) {
+      const b = this.queue.shift(), c = new Float32Array(a.length + b.length); c.set(a); c.set(b, a.length); a = c;
+    }
     const text = await ASR.run(a);
     this.busy = false;
     if (text === null) toast('تعذّر تحليل المقطع الصوتي');
@@ -1438,6 +1487,15 @@ const TS = {
     $('#tsAgain').onclick = () => { this.close(); this.open(this.k1, this.k2); };
     const gm = new Map(); this.res.forEach((r, k) => gm.set(k, r.kind === 'ok' ? 3 : r.kind === 'ok2' ? 2 : 1));
     if (gm.size) PR.applyAyahGrades(gm).then(paintBadge);
+    const avg = ASR.avg();
+    if (avg) {
+      let note = `متوسط زمن تحليل المقطع: ${ar((avg / 1000).toFixed(1)).replace('.', '٫')} ث — ${ASR.dev === 'webgpu' ? 'على معالج الرسوميات' : `على المعالج (${ar(ASR.threads)} ${ASR.threads > 1 ? 'خيوط' : 'خيط'})`}، النموذج ${MODELS[ASR.model].name}.`;
+      if (ASR.model === 'base' && ASR.dev === 'wasm' && avg > 3500 && ASR.times.length >= 3) {
+        S.asr = 'tiny'; saveSettings(); buildSettings();
+        note += ' جهازك بطيء مع النموذج الدقيق، فسيُستخدم النموذج الخفيف من المرة القادمة (يمكن تغييره من الإعدادات).';
+      }
+      $('#tsBody').lastElementChild.insertAdjacentHTML('beforeend', `<span class="hint">${note}</span>`);
+    }
     $('#tsCtl').hidden = true;
     $('#tsBody').scrollTop = $('#tsBody').scrollHeight;
   },
@@ -1537,7 +1595,7 @@ $('#tqPage').onclick = () => { [S.t1, S.t2] = pageRange(S.page); saveSettings();
 $('#tqSurah').onclick = () => { const si = Q.ayS[S.t1]; S.t1 = Q.sFirst[si]; S.t2 = S.t1 + Q.s[si][1] - 1; saveSettings(); paintTRange(); };
 $('#tqSel').onclick = () => { if (selK === null) return toast('اضغط على آية في المصحف لتحديدها'); const si = Q.ayS[selK]; S.t1 = selK; S.t2 = Q.sFirst[si] + Q.s[si][1] - 1; saveSettings(); paintTRange(); };
 async function paintModelLine() {
-  const M = MODELS[S.asr], ready = (await DB.get('kv', 'asrReady')) === S.asr;
+  const M = MODELS[S.asr], r = await DB.get('kv', 'asrReady'), ready = !!r && String(r).split('@')[0] === S.asr;
   $('#tModel').textContent = ready ? `نموذج التعرف (${M.name}) محفوظ على الجهاز ويعمل دون إنترنت.` : `في المرة الأولى يُحمَّل نموذج التعرف (${M.name}، نحو ${ar(M.mb)} م.ب) مرة واحدة.`;
 }
 
