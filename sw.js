@@ -1,9 +1,11 @@
 // خدمة العمل دون إنترنت: تخزين ملفات التطبيق والمصحف والخط.
-// الصوت يُخزَّن في IndexedDB من داخل التطبيق، لذلك لا نعترض طلبات النطاقات الأخرى.
-const VERSION = 'hifz-v1.0.0';
+// الصوت يُخزَّن في IndexedDB، ونموذج التعرف تخزّنه مكتبة transformers.js في ذاكرتها الخاصة (لا نحذفها عند التحديث).
+const VERSION = 'hifz-v2.0.0';
 const ASSETS = [
   './',
   './index.html',
+  './align.js',
+  './asr-worker.js',
   './manifest.webmanifest',
   './data/quran.json',
   './fonts/hafs.ttf',
@@ -20,7 +22,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('hifz-') && k !== VERSION && k !== VERSION + '-lib').map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -29,6 +31,11 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // مكتبة التعرف على الصوت من jsDelivr (نسخة مثبّتة) تُحفظ عند أول استخدام لتعمل دون إنترنت
+  if (url.hostname === 'cdn.jsdelivr.net') {
+    e.respondWith(caches.open(VERSION + '-lib').then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
